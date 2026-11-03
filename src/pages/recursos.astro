@@ -1,0 +1,166 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const guias = [
+  { titulo: 'Checklist de preparación para fiscalización SEREMI de Salud', desc: 'Verifica documentación, reglamentos, registros y condiciones sanitarias antes de una fiscalización.' },
+  { titulo: 'Guía de actualización del Reglamento Interno (RIOHS) según DS 44', desc: 'Paso a paso para actualizar tu reglamento de orden, higiene y seguridad conforme a la normativa vigente.' },
+  { titulo: 'Checklist de cumplimiento de RCA y plan de manejo ambiental', desc: 'Compromisos, monitoreos y reportes clave para mantener tu Resolución de Calificación Ambiental al día.' },
+  { titulo: 'Guía rápida de matrices IPER', desc: 'Metodología práctica para identificar peligros, evaluar riesgos y definir controles efectivos.' },
+  { titulo: 'Plantilla de Procedimiento de Trabajo Seguro (PTS)', desc: 'Estructura base para elaborar PTS claros, auditables y aplicables en terreno.' },
+  { titulo: 'Introducción a QGIS para gestión ambiental', desc: 'Primeros pasos en análisis territorial, cartografía y monitoreo con herramientas libres.' }
+];
+
+const organismos = [
+  { nombre: 'Superintendencia del Medio Ambiente (SMA)', desc: 'Fiscalización y sanción ambiental.', href: 'https://sma.gob.cl' },
+  { nombre: 'Servicio de Evaluación Ambiental (SEA)', desc: 'Tramitación del SEIA y RCA.', href: 'https://www.sea.gob.cl' },
+  { nombre: 'Dirección del Trabajo (DT)', desc: 'Normativa laboral y fiscalización.', href: 'https://www.dt.gob.cl' },
+  { nombre: 'Ministerio de Salud (MINSAL)', desc: 'DS 594 y condiciones sanitarias.', href: 'https://www.minsal.cl' },
+  { nombre: 'Biblioteca del Congreso Nacional', desc: 'Textos oficiales de leyes y reglamentos.', href: 'https://www.bcn.cl' },
+  { nombre: 'ISO (Estándares internacionales)', desc: 'ISO 9001, 14001 y 45001.', href: 'https://www.iso.org' }
+];
+---
+
+<BaseLayout title="Recursos" description="Centro de recursos técnicos de SEPREVIN: guías, checklists, plantillas y enlaces oficiales a organismos reguladores en seguridad, salud ocupacional y gestión ambiental.">
+
+<style>
+  .recursos-hero { padding: 7rem 0 4rem; text-align: center; background: var(--color-bg-alt); }
+  .recursos-hero p { font-size: 1.125rem; color: var(--color-text-light); max-width: 640px; margin: 1rem auto 0; line-height: 1.8; }
+
+  .guia-card {
+    position: relative; background: #fff; border: 1px solid rgba(10,25,41,0.06);
+    border-radius: var(--radius-md); padding: 2rem;
+    display: flex; flex-direction: column; gap: 0.75rem;
+    transition: all var(--transition-slow);
+  }
+  .guia-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .guia-card h3 { font-size: 1.0625rem; line-height: 1.5; }
+  .guia-card p { font-size: 0.9375rem; color: var(--color-text-light); line-height: 1.7; flex: 1; }
+  .badge {
+    position: absolute; top: 1.25rem; right: 1.25rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--color-primary); background: var(--color-bg-alt);
+    border: 1px solid rgba(10,25,41,0.1); border-radius: 999px; padding: 0.25rem 0.75rem;
+  }
+  .guia-cta { font-size: 0.875rem; font-weight: 600; color: var(--color-primary); }
+  .guias-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+
+  .organismo-card {
+    display: block; background: #fff; border: 1px solid rgba(10,25,41,0.06);
+    border-radius: var(--radius-md); padding: 1.75rem;
+    transition: all var(--transition-slow);
+  }
+  .organismo-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .organismo-card h3 { font-size: 1rem; margin-bottom: 0.375rem; }
+  .organismo-card p { font-size: 0.875rem; color: var(--color-text-light); }
+  .organismo-card span { display: inline-block; margin-top: 0.75rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-primary); }
+  .organismos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+
+  .newsletter-card {
+    background: #fff; border: 1px solid rgba(10,25,41,0.06);
+    border-radius: var(--radius-md); padding: 3rem; text-align: center;
+    max-width: 640px; margin: 0 auto;
+  }
+  .newsletter-card p { font-size: 0.9375rem; color: var(--color-text-light); margin: 0.75rem 0 1.75rem; line-height: 1.7; }
+  .newsletter-form { display: flex; gap: 0.75rem; }
+  .newsletter-form input {
+    flex: 1; padding: 0.875rem 1rem; font-size: 0.9375rem; font-family: inherit;
+    border: 1px solid rgba(10,25,41,0.15); border-radius: var(--radius-sm);
+  }
+  .newsletter-form input:focus { outline: none; border-color: var(--color-primary); }
+
+  @media (max-width: 900px) {
+    .guias-grid, .organismos-grid { grid-template-columns: 1fr; }
+    .newsletter-form { flex-direction: column; }
+  }
+</style>
+
+  <!-- HERO -->
+  <section class="recursos-hero">
+    <div class="container">
+      <span class="section-label">Recursos</span>
+      <h1>Centro de recursos técnicos</h1>
+      <p>
+        Guías, checklists, plantillas y enlaces oficiales para mantener tu operación 
+        cumplida en seguridad, salud ocupacional y gestión ambiental. Material práctico, 
+        creado desde la experiencia en terreno.
+      </p>
+    </div>
+  </section>
+
+  <!-- GUÍAS Y CHECKLISTS -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Guías y checklists</span>
+        <h2 class="section-title">Material práctico en preparación</h2>
+        <p style="color: var(--color-text-light); max-width: 600px; margin: 1rem auto 0; font-size: 1.0625rem;">
+          Estamos publicando nuestro material técnico de forma gradual. ¿Necesitas uno antes? 
+          Pídelo directamente y te lo compartimos sin costo.
+        </p>
+      </div>
+      <div class="guias-grid">
+        {guias.map((g) => (
+          <div class="guia-card">
+            <span class="badge">Próximamente</span>
+            <h3>{g.titulo}</h3>
+            <p>{g.desc}</p>
+            <a class="guia-cta" href={`https://wa.me/56954025756?text=Hola%20SEPREVIN,%20me%20interesa%20el%20recurso:%20${encodeURIComponent(g.titulo)}`}>Pedir por WhatsApp →</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ORGANISMOS Y NORMATIVA -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Organismos y normativa</span>
+        <h2 class="section-title">Fuentes oficiales clave</h2>
+      </div>
+      <div class="organismos-grid">
+        {organismos.map((o) => (
+          <a class="organismo-card" href={o.href} target="_blank" rel="noopener noreferrer">
+            <h3>{o.nombre}</h3>
+            <p>{o.desc}</p>
+            <span>Visitar sitio oficial →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="section">
+    <div class="container">
+      <div class="newsletter-card">
+        <span class="section-label">Newsletter técnico</span>
+        <h2>Recibe los recursos al publicarse</h2>
+        <p>
+          Un correo mensual con guías nuevas, cambios normativos relevantes y 
+          buenas prácticas desde terreno. Sin spam, solo contenido útil.
+        </p>
+        <form method="POST" action="/welcome" data-netlify="true" name="newsletter" class="newsletter-form">
+          <input type="email" name="correo" required placeholder="tucorreo@empresa.cl" aria-label="Correo electrónico" />
+          <button type="submit" class="btn btn-primary">Suscribirme</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="contact-section">
+    <div class="container text-center">
+      <h2 style="color: #fff; margin-bottom: 1rem;">¿Necesitas un recurso específico?</h2>
+      <p style="color: rgba(255,255,255,0.75); font-size: 1.125rem; max-width: 600px; margin: 0 auto 2.5rem;">
+        Cuéntanos qué necesitas y lo preparamos o te orientamos directamente. 
+        Nuestro equipo responde dentro de 24 horas hábiles.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/contacto" class="btn btn-primary">Ir a contacto</a>
+        <a href="https://wa.me/56954025756?text=Hola%20SEPREVIN,%20necesito%20un%20recurso%20t%C3%A9cnico%20espec%C3%ADfico" class="btn btn-secondary" style="color: #fff; border-color: rgba(255,255,255,0.3);">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

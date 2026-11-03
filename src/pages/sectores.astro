@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sectores = [
+  {
+    titulo: 'Minería y recursos naturales',
+    imagen: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80',
+    descripcion: 'Acompañamos a faenas mineras, contratistas y proveedores en el cumplimiento normativo más exigente del país, integrando seguridad operacional y compromisos ambientales.',
+    items: [
+      'Seguimiento de RCA y planes de manejo ambiental en faenas',
+      'Carpetas de arranque y gestión documental para contratistas',
+      'Matrices IPER y procedimientos para operaciones críticas',
+      'Monitoreos ambientales y estudios de biodiversidad'
+    ],
+    link: { url: '/servicios/gestion-ambiental', texto: 'Ver gestión ambiental y SEIA' },
+    reverse: false
+  },
+  {
+    titulo: 'Construcción e infraestructura',
+    imagen: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=800&q=80',
+    descripcion: 'Obras civiles, montajes e infraestructura vial con altos estándares de seguridad, documentación al día y preparación para fiscalizaciones de la SEREMI y la Inspección del Trabajo.',
+    items: [
+      'Planes de seguridad y PTS para obras y frentes de trabajo',
+      'Programas de trabajo en altura según Ley 20.001',
+      'Planes de emergencia y evacuación de faenas',
+      'Gestión de residuos de construcción (RCD)'
+    ],
+    link: { url: '/servicios/seguridad-salud', texto: 'Ver seguridad y salud ocupacional' },
+    reverse: true
+  },
+  {
+    titulo: 'Energía e industria',
+    imagen: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=800&q=80',
+    descripcion: 'Plantas de generación, procesos industriales y manufactura con control de riesgos críticos y sistemas de gestión integrados que sostienen la continuidad operacional.',
+    items: [
+      'Evaluación y control de riesgos críticos (LOTO, espacios confinados)',
+      'Protocolos MINSAL: ruido, TMERT, psicosocial, PREXOR',
+      'Sistemas ISO 9001, 14001 y 45001 integrados',
+      'Declaraciones de emisiones y cumplimiento DS 144'
+    ],
+    link: { url: '/servicios/sistemas-gestion', texto: 'Ver sistemas de gestión ISO' },
+    reverse: false
+  },
+  {
+    titulo: 'Comunidades y edificios',
+    imagen: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80',
+    descripcion: 'Administraciones de edificios, condominios y comunidades organizadas que necesitan cumplir la normativa sanitaria y estar preparadas ante emergencias reales.',
+    items: [
+      'Planes de emergencia para edificios y comunidades',
+      'Capacitación de brigadas y administradores',
+      'Evaluación de riesgos en áreas comunes y estacionamientos',
+      'Asesoría en condiciones sanitarias básicas (DS 594)'
+    ],
+    link: { url: '/servicios/capacitacion', texto: 'Ver capacitación y transferencia' },
+    reverse: true
+  }
+];
+---
+
+<BaseLayout title="Sectores" description="Industrias que acompañamos: minería, construcción, energía, industria, servicios y comunidades en todo Chile.">
+
+<style>
+  .sector-split.reverse .split-image { order: 2; }
+  .sector-checks { list-style: none; margin: 1.5rem 0 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .sector-checks li { display: flex; gap: 0.75rem; font-size: 0.9375rem; line-height: 1.6; color: var(--color-text); }
+  .sector-checks li::before { content: '✓'; color: var(--color-accent); font-weight: 700; flex-shrink: 0; }
+  @media (max-width: 1024px) {
+    .sector-split.reverse .split-image { order: 0; }
+  }
+</style>
+
+  <!-- HERO -->
+  <section class="service-hero">
+    <div class="service-hero-bg">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1600&q=80" alt="Operación industrial al atardecer" />
+    </div>
+    <div class="container">
+      <div class="service-hero-content">
+        <div class="service-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          Industrias
+        </div>
+        <h1>Sectores que acompañamos</h1>
+        <p class="service-hero-subtitle">Experiencia real en terreno, no teoría de escritorio</p>
+        <p class="service-hero-description">
+          Hemos trabajado en minería, infraestructura, energía, industria, servicios y 
+          comunidades, combinando terreno, análisis de datos y gestión normativa. Cada 
+          sector tiene sus riesgos, su normativa y su cultura: los conocemos desde adentro.
+        </p>
+        <div class="service-hero-stats">
+          <div><div class="service-stat-number">4</div><div class="service-stat-label">Macro sectores</div></div>
+          <div><div class="service-stat-number">20+</div><div class="service-stat-label">Años de experiencia</div></div>
+          <div><div class="service-stat-number">6</div><div class="service-stat-label">Servicios técnicos</div></div>
+          <div><div class="service-stat-number">100%</div><div class="service-stat-label">Cobertura nacional</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTORES -->
+  {sectores.map((s, i) => (
+    <section class="section" style={i % 2 === 1 ? 'background: var(--color-bg-alt);' : ''}>
+      <div class="container">
+        <div class={`split-section sector-split ${s.reverse ? 'reverse' : ''}`}>
+          <div class="split-image">
+            <img src={s.imagen} alt={s.titulo} />
+          </div>
+          <div class="split-content">
+            <span class="section-label">Sector {i + 1}</span>
+            <h2>{s.titulo}</h2>
+            <p>{s.descripcion}</p>
+            <ul class="sector-checks">
+              {s.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <a href={s.link.url} class="service-link">
+              {s.link.texto}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- CTA -->
+  <section class="contact-section">
+    <div class="container text-center">
+      <h2 style="color: #fff; margin-bottom: 1rem;">¿Tu sector no está en la lista?</h2>
+      <p style="color: rgba(255,255,255,0.75); font-size: 1.125rem; max-width: 600px; margin: 0 auto 2.5rem;">
+        Nuestra metodología se adapta a cualquier operación que necesite gestionar 
+        riesgos, cumplimiento normativo o ambiente. Conversemos tu caso.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/contacto" class="btn btn-primary">Contarles mi caso</a>
+        <a href="https://wa.me/56954025756?text=Hola%20SEPREVIN,%20mi%20sector%20no%20est%C3%A1%20en%20la%20lista" class="btn btn-secondary" style="color: #fff; border-color: rgba(255,255,255,0.3);">Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,209 @@
+---
+// Header corporativo SEPREVIN - con megamenú y menú móvil funcional
+const servicios = [
+  { url: '/servicios/seguridad-salud', nombre: 'Seguridad y salud ocupacional', desc: 'Sistemas de seguridad, matrices IPER y planes de emergencia' },
+  { url: '/servicios/gestion-ambiental', nombre: 'Gestión ambiental y SEIA', desc: 'Líneas base, EIA/DIA, seguimiento RCA y monitoreos' },
+  { url: '/servicios/sistemas-gestion', nombre: 'Sistemas de gestión y documentación', desc: 'ISO 9001, 14001, 45001 y gestión documental' },
+  { url: '/servicios/sig-teledeteccion', nombre: 'SIG, teledetección e IA', desc: 'QGIS, ArcGIS, Google Earth Engine y Python' },
+  { url: '/servicios/asesoria', nombre: 'Asesoría y acompañamiento', desc: 'Soporte técnico continuo, puntual o permanente' },
+  { url: '/servicios/capacitacion', nombre: 'Capacitación y transferencia', desc: 'Programas prácticos con metodología 70-20-10' }
+];
+
+const enlaces = [
+  { url: '/sectores', nombre: 'Sectores' },
+  { url: '/nosotros', nombre: 'Nosotros' },
+  { url: '/recursos', nombre: 'Recursos' },
+  { url: '/contacto', nombre: 'Contacto' }
+];
+
+const path = Astro.url.pathname;
+const serviciosActivo = path.startsWith('/servicios');
+const isActive = (url: string) => path === url || (url !== '/' && path.startsWith(url + '/'));
+---
+
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label="SEPREVIN - Ir al inicio">
+      <img src="/logo.svg" alt="SEPREVIN" />
+    </a>
+
+    <!-- Navegación escritorio -->
+    <nav class="nav-desktop" aria-label="Navegación principal">
+      <ul class="nav-menu">
+        <li class="nav-item has-dropdown">
+          <a href="/#servicios" class={serviciosActivo ? 'active' : ''} aria-haspopup="true">
+            Servicios
+            <svg class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </a>
+          <div class="nav-dropdown">
+            <div class="dropdown-grid">
+              {servicios.map((s) => (
+                <a href={s.url} class="dropdown-link">
+                  <span class="dropdown-name">{s.nombre}</span>
+                  <span class="dropdown-desc">{s.desc}</span>
+                </a>
+              ))}
+            </div>
+            <div class="dropdown-footer">
+              <a href="/contacto" class="dropdown-cta">¿No sabes cuál necesitas? Solicita un diagnóstico →</a>
+            </div>
+          </div>
+        </li>
+        {enlaces.map((e) => (
+          <li class="nav-item">
+            <a href={e.url} class={isActive(e.url) ? 'active' : ''}>{e.nombre}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <a href="/contacto" class="btn btn-primary header-cta">Diagnóstico gratuito</a>
+
+    <!-- Botón hamburguesa -->
+    <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-panel">
+      <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- Panel móvil -->
+  <div class="mobile-panel" id="mobile-panel">
+    <nav aria-label="Navegación móvil">
+      <div class="mobile-group">
+        <div class="mobile-group-title">Servicios</div>
+        {servicios.map((s) => (
+          <a href={s.url} class="mobile-link">{s.nombre}</a>
+        ))}
+      </div>
+      <div class="mobile-group">
+        <div class="mobile-group-title">Empresa</div>
+        {enlaces.map((e) => (
+          <a href={e.url} class="mobile-link">{e.nombre}</a>
+        ))}
+      </div>
+      <a href="/contacto" class="btn btn-primary mobile-cta">Diagnóstico gratuito</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('mobile-toggle');
+  const panel = document.getElementById('mobile-panel');
+  const header = document.getElementById('site-header');
+
+  if (toggle && panel) {
+    toggle.addEventListener('click', () => {
+      const open = panel.classList.toggle('open');
+      toggle.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    // Cerrar al navegar
+    panel.querySelectorAll('a').forEach((a) =>
+      a.addEventListener('click', () => {
+        panel.classList.remove('open');
+        toggle.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      })
+    );
+  }
+
+  // Sombra del header al hacer scroll
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+
+<style>
+  /* ---- Megamenú escritorio ---- */
+  .nav-desktop { display: flex; }
+  .nav-menu { display: flex; gap: 2.25rem; list-style: none; align-items: center; }
+  .nav-item { position: relative; }
+  .nav-item > a { display: inline-flex; align-items: center; gap: 0.375rem; }
+  .nav-item > a.active { color: var(--color-primary); font-weight: 600; }
+  .nav-item > a.active::after { width: 100%; }
+  .chevron { transition: transform var(--transition-base); }
+  .has-dropdown:hover .chevron,
+  .has-dropdown:focus-within .chevron { transform: rotate(180deg); }
+
+  .nav-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    width: 660px;
+    background: #fff;
+    border: 1px solid rgba(10, 25, 41, 0.08);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-hover);
+    padding: 1.25rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    z-index: 120;
+  }
+  .has-dropdown:hover .nav-dropdown,
+  .has-dropdown:focus-within .nav-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+  }
+  .dropdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.375rem; }
+  .dropdown-link { display: block; padding: 0.875rem 1rem; border-radius: var(--radius-sm); transition: background var(--transition-base); }
+  .dropdown-link:hover { background: var(--color-bg-alt); }
+  .dropdown-name { display: block; font-size: 0.9375rem; font-weight: 600; color: var(--color-primary); margin-bottom: 0.25rem; }
+  .dropdown-desc { display: block; font-size: 0.8125rem; color: var(--color-text-light); line-height: 1.5; }
+  .dropdown-footer { margin-top: 0.75rem; padding-top: 0.875rem; border-top: 1px solid rgba(10, 25, 41, 0.06); }
+  .dropdown-cta { font-size: 0.8125rem; font-weight: 600; color: var(--color-accent); }
+  .dropdown-cta:hover { color: var(--color-primary); }
+
+  /* ---- Botón hamburguesa ---- */
+  .mobile-toggle { color: var(--color-primary); align-items: center; justify-content: center; }
+  .icon-close { display: none; }
+  .mobile-toggle.open .icon-open { display: none; }
+  .mobile-toggle.open .icon-close { display: block; }
+
+  /* ---- Panel móvil ---- */
+  .mobile-panel {
+    position: fixed;
+    inset: 80px 0 0 0;
+    background: #fff;
+    z-index: 90;
+    overflow-y: auto;
+    padding: 2rem 1.5rem 3rem;
+    transform: translateY(-12px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+  }
+  .mobile-panel.open { transform: translateY(0); opacity: 1; visibility: visible; }
+  .mobile-group { margin-bottom: 1.75rem; }
+  .mobile-group-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-light);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+  .mobile-link {
+    display: block;
+    padding: 0.875rem 0;
+    font-size: 1.0625rem;
+    font-weight: 500;
+    color: var(--color-text);
+    border-bottom: 1px solid rgba(10, 25, 41, 0.06);
+  }
+  .mobile-link:hover { color: var(--color-primary); }
+  .mobile-cta { width: 100%; justify-content: center; margin-top: 0.5rem; }
+
+  /* ---- Breakpoints ---- */
+  @media (max-width: 1024px) {
+    .nav-desktop { display: none; }
+    .header-cta { display: none; }
+    .mobile-toggle { display: inline-flex; }
+  }
+</style>

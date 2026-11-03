@@ -1,0 +1,452 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const incluidos = [
+  'Identificación de Peligros y Evaluación de Riesgos (IPER / Matriz de riesgos)',
+  'Reglamento Interno de Orden, Higiene y Seguridad (RIOHS)',
+  'Procedimientos de Trabajo Seguro (PTS) y Análisis de Trabajo Seguro (ATS)',
+  'Planes de Emergencia y protocolos de actuación',
+  'Programas anuales de Seguridad y Salud en el Trabajo',
+  'Constitución y asesoría a Comités Paritarios (CPHS) y Departamentos de SST',
+  'Investigación de accidentes e incidentes con metodología de causa raíz',
+  'Protocolos MINSAL: PREXOR, TMERT, PSICOSOCIAL, UV, Ruido',
+  'Carpetas de arranque y gestión documental para contratistas',
+  'Inspecciones planificadas de seguridad y auditorías internas',
+  'Preparación y acompañamiento en fiscalizaciones de la SEREMI de Salud',
+  'Implementación y certificación ISO 45001:2018'
+];
+
+const matrixRows = [
+  { sev: 5, cells: [ { v: 5, c: 'med' }, { v: 10, c: 'high' }, { v: 15, c: 'high' }, { v: 20, c: 'ext' }, { v: 25, c: 'ext' } ] },
+  { sev: 4, cells: [ { v: 4, c: 'low' }, { v: 8, c: 'med' }, { v: 12, c: 'high' }, { v: 16, c: 'high' }, { v: 20, c: 'ext' } ] },
+  { sev: 3, cells: [ { v: 3, c: 'low' }, { v: 6, c: 'med' }, { v: 9, c: 'med' }, { v: 12, c: 'high' }, { v: 15, c: 'high' } ] },
+  { sev: 2, cells: [ { v: 2, c: 'low' }, { v: 4, c: 'low' }, { v: 6, c: 'med' }, { v: 8, c: 'med' }, { v: 10, c: 'high' } ] },
+  { sev: 1, cells: [ { v: 1, c: 'low' }, { v: 2, c: 'low' }, { v: 3, c: 'low' }, { v: 4, c: 'low' }, { v: 5, c: 'med' } ] }
+];
+
+const programas = [
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>', nombre: 'Trabajo en Altura', tipo: 'Ley 20.001 · DS 44', desc: 'Procedimientos, permisos, inspección de EPP y capacitación para trabajos sobre 2 metros de altura.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>', nombre: 'Espacios Confinados', tipo: 'Protocolo MINSAL', desc: 'Evaluación de atmósferas, permisos de entrada, procedimientos de rescate y vigilancia de la salud.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>', nombre: 'Riesgo Eléctrico', tipo: 'SEC · DS 44', desc: 'Procedimientos de bloqueo y etiquetado (LOTO), trabajos en tensión y evaluación de riesgos eléctricos.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M2 12h20"/></svg>', nombre: 'Manejo Manual de Cargas', tipo: 'Protocolo MINSAL', desc: 'Evaluación ergonómica, límites de peso, técnicas de levantamiento y programas de pausas activas.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>', nombre: 'Riesgo Psicosocial', tipo: 'Protocolo ISTAS 21', desc: 'Evaluación, intervención y seguimiento de riesgos psicosociales según normativa MINSAL vigente.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>', nombre: 'Sustancias Peligrosas', tipo: 'DS 43 · NFPA', desc: 'Matrices de compatibilidad, fichas SDS, planes de respuesta y capacitación en manejo de químicos.' }
+];
+
+const normativa = [
+  { codigo: 'DS 44', titulo: 'Reglamento de Gestión de SST', desc: 'Implementación del Sistema de Gestión de Seguridad y Salud en el Trabajo, requisitos para empleadores y trabajadores.' },
+  { codigo: 'Ley 16.744', titulo: 'Seguro contra Accidentes del Trabajo', desc: 'Obligaciones legales, derechos de los trabajadores, prestaciones y deberes del empleador ante la mutualidad.' },
+  { codigo: 'ISO 45001', titulo: 'Sistema de Gestión de SST', desc: 'Estándar internacional para la gestión de la seguridad y salud en el trabajo, basado en el ciclo PHVA.' },
+  { codigo: 'DS 594', titulo: 'Condiciones Sanitarias y Ambientales', desc: 'Requisitos sanitarios básicos en lugares de trabajo: ventilación, iluminación, servicios higiénicos, comedores.' },
+  { codigo: 'DS 54', titulo: 'Comités Paritarios de Higiene y Seguridad', desc: 'Constitución, funcionamiento y atribuciones de los CPHS en empresas con más de 25 trabajadores.' },
+  { codigo: 'Ley 20.001', titulo: 'Protección del Trabajo en Altura', desc: 'Regulación del trabajo en altura, obligaciones del empleador, derechos del trabajador y sanciones.' }
+];
+
+const galeria = [
+  { img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80', tag: 'Liderazgo', titulo: 'Liderazgo en seguridad' },
+  { img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80', tag: 'Análisis', titulo: 'Análisis de riesgos' },
+  { img: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80', tag: 'Formación', titulo: 'Capacitación preventiva' },
+  { img: 'https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=800&q=80', tag: 'Emergencias', titulo: 'Simulacros y brigadas' },
+  { img: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=80', tag: 'Participación', titulo: 'Comités paritarios (CPHS)' },
+  { img: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80', tag: 'Inducción', titulo: 'Inducción de trabajadores' }
+];
+
+const beneficios = [
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>', titulo: 'Reducción de accidentes', desc: 'Disminución comprobada de la tasa de accidentabilidad y enfermedades profesionales en las empresas que acompañamos.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', titulo: 'Cumplimiento legal', desc: 'Documentación y sistemas alineados con DS 44, Ley 16.744 e ISO 45001, listos para fiscalizaciones y auditorías.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>', titulo: 'Cultura preventiva', desc: 'Fortalecemos la cultura de seguridad en todos los niveles de la organización, desde operarios hasta gerencia.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>', titulo: 'Reducción de costos', desc: 'Menos accidentes significa menos licencias médicas, multas, primas de seguro y días perdidos de operación.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>', titulo: 'Respuesta oportuna', desc: 'Acompañamiento ágil en situaciones críticas: fiscalizaciones, accidentes graves, auditorías y certificaciones.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>', titulo: 'Documentación práctica', desc: 'Entregables útiles para la operación diaria, no solo para "cumplir en el papel". Documentos claros y aplicables.' }
+];
+---
+
+<ServiceLayout title="Seguridad y Salud Ocupacional" description="Diseño e implementación de sistemas de seguridad y salud ocupacional, matrices IPER, planes de emergencia y cumplimiento DS 44 e ISO 45001.">
+
+<style>
+  /* Estilos únicos: Matriz de riesgos IPER 5x5 */
+  .matrix-section { background: var(--color-bg-dark); padding: 7rem 0; color: #fff; }
+  .matrix-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4rem; align-items: center; }
+  .matrix-grid { display: grid; grid-template-columns: auto repeat(5, 1fr); gap: 6px; }
+  .matrix-cell { aspect-ratio: 1; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.8125rem; font-weight: 700; color: rgba(10, 25, 41, 0.7); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); cursor: default; }
+  .matrix-cell:hover { transform: scale(1.12); z-index: 1; }
+  .risk-low { background: #34d399; }
+  .risk-med { background: #fbbf24; }
+  .risk-high { background: #fb923c; }
+  .risk-ext { background: #f87171; }
+  .axis-label { display: flex; align-items: center; justify-content: center; font-size: 0.6875rem; color: rgba(255, 255, 255, 0.5); font-weight: 600; }
+  .matrix-axis-title { text-align: center; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.6); margin-top: 1rem; }
+  .matrix-legend { display: flex; gap: 1.5rem; margin-top: 2rem; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.75); }
+  .legend-swatch { width: 14px; height: 14px; border-radius: 4px; }
+
+  /* Galería */
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .gallery-item { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4/3; box-shadow: var(--shadow-soft); }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(to top, rgba(10,25,41,0.92), transparent); color: #fff; }
+  .gallery-tag { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.75; }
+  .gallery-title { font-weight: 600; margin-top: 0.25rem; font-size: 0.9375rem; }
+
+  @media (max-width: 1024px) {
+    .matrix-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+  <!-- HERO -->
+  <section class="service-hero">
+    <div class="service-hero-bg">
+      <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1600&q=80" alt="Trabajadores con equipos de protección en faena" />
+    </div>
+    <div class="container">
+      <div class="service-hero-content">
+        <div class="service-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Servicio especializado
+        </div>
+        <h1>Seguridad y Salud Ocupacional</h1>
+        <p class="service-hero-subtitle">Protección integral para tu fuerza laboral</p>
+        <p class="service-hero-description">
+          Diseñamos e implementamos sistemas de seguridad y salud ocupacional completos: 
+          matrices IPER, reglamentos internos, planes de emergencia, procedimientos de trabajo 
+          seguro y programas de capacitación. Aseguramos el cumplimiento del DS 44, Ley 16.744 
+          e ISO 45001, reduciendo la accidentabilidad y fortaleciendo la cultura preventiva 
+          de tu organización.
+        </p>
+        <div class="service-hero-actions">
+          <a href="#contacto" class="btn btn-primary">Solicitar diagnóstico SST</a>
+          <a href="https://wa.me/56954025756?text=Hola%20SEPREVIN,%20me%20interesa%20el%20servicio%20de%20Seguridad%20y%20Salud%20Ocupacional" class="btn btn-secondary">Consultar ahora</a>
+        </div>
+        <div class="service-hero-stats">
+          <div><div class="service-stat-number">DS 44</div><div class="service-stat-label">Cumplimiento normativo</div></div>
+          <div><div class="service-stat-number">ISO</div><div class="service-stat-label">45001:2018</div></div>
+          <div><div class="service-stat-number">20+</div><div class="service-stat-label">Años de experiencia</div></div>
+          <div><div class="service-stat-number">0</div><div class="service-stat-label">Accidentes meta</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE EL SERVICIO -->
+  <section class="section">
+    <div class="container">
+      <div class="service-about">
+        <div class="service-about-content">
+          <span class="section-label">Sobre el servicio</span>
+          <h2>Protección integral de tu fuerza laboral</h2>
+          <p>
+            Implementamos sistemas de gestión de seguridad y salud en el trabajo que van 
+            más allá del cumplimiento normativo. Nuestro enfoque combina rigor técnico, 
+            cultura preventiva y herramientas prácticas para que cada trabajador regrese 
+            sano a su hogar.
+          </p>
+          <p>
+            Con más de 20 años de experiencia en terreno, acompañamos a empresas de todos 
+            los tamaños y sectores —minería, construcción, industria, servicios— en la 
+            construcción de entornos de trabajo seguros, saludables y productivos.
+          </p>
+        </div>
+        <div class="service-about-image">
+          <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=800&q=80" alt="Especialista en seguridad con EPP revisando documentación" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Servicios incluidos</span>
+        <h2 class="section-title">¿Qué incluye nuestro servicio?</h2>
+        <p class="section-subtitle">
+          Ofrecemos un portafolio completo de servicios en seguridad y salud ocupacional, 
+          desde el diagnóstico inicial hasta la certificación ISO 45001.
+        </p>
+      </div>
+      <div class="services-list">
+        {incluidos.map((item) => (
+          <div class="service-list-item">
+            <div class="service-list-check">✓</div>
+            <div>{item}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MATRIZ IPER (ELEMENTO ÚNICO) -->
+  <section class="matrix-section">
+    <div class="container">
+      <div class="matrix-layout">
+        <div>
+          <span class="section-label" style="color: var(--color-secondary);">Herramienta central</span>
+          <h2 style="color: #fff; margin-bottom: 1.5rem;">Matriz IPER: el corazón de tu sistema preventivo</h2>
+          <p style="color: rgba(255,255,255,0.75); font-size: 1.0625rem; line-height: 1.8;">
+            Toda gestión de seguridad seria comienza con una correcta identificación de 
+            peligros y evaluación de riesgos. Nuestra metodología IPER cruza probabilidad 
+            y severidad para priorizar controles con criterio técnico, no con intuición.
+          </p>
+          <div class="matrix-legend">
+            <div class="legend-item"><span class="legend-swatch risk-low"></span> Riesgo bajo</div>
+            <div class="legend-item"><span class="legend-swatch risk-med"></span> Riesgo medio</div>
+            <div class="legend-item"><span class="legend-swatch risk-high"></span> Riesgo alto</div>
+            <div class="legend-item"><span class="legend-swatch risk-ext"></span> Riesgo extremo</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="matrix-grid">
+            <div class="axis-label"></div>
+            <div class="axis-label">P1</div>
+            <div class="axis-label">P2</div>
+            <div class="axis-label">P3</div>
+            <div class="axis-label">P4</div>
+            <div class="axis-label">P5</div>
+            {matrixRows.map((row) => (
+              <>
+                <div class="axis-label">S{row.sev}</div>
+                {row.cells.map((cell) => (
+                  <div class={`matrix-cell risk-${cell.c}`}>{cell.v}</div>
+                ))}
+              </>
+            ))}
+          </div>
+          <div class="matrix-axis-title">Probabilidad → · Severidad ↓</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMAS -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Programas clave</span>
+        <h2 class="section-title">Programas de prevención especializados</h2>
+        <p class="section-subtitle">
+          Programas técnicos específicos para los riesgos críticos más comunes 
+          en la industria chilena.
+        </p>
+      </div>
+      <div class="modalities-grid">
+        {programas.map((p) => (
+          <div class="modality-card">
+            <div class="modality-icon" set:html={p.icono}></div>
+            <h3>{p.nombre}</h3>
+            <div class="modality-type">{p.tipo}</div>
+            <p>{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MARCO NORMATIVO -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Marco normativo</span>
+        <h2 class="section-title">Cumplimiento normativo en SST</h2>
+        <p class="section-subtitle">
+          Aseguramos el cumplimiento de toda la legislación chilena vigente en seguridad 
+          y salud en el trabajo, evitando sanciones y multas.
+        </p>
+      </div>
+      <div class="normative-grid">
+        {normativa.map((n) => (
+          <div class="normative-card">
+            <div class="normative-badge">{n.codigo}</div>
+            <h4>{n.titulo}</h4>
+            <p>{n.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Contexto del servicio</span>
+        <h2 class="section-title">Seguridad en acción</h2>
+        <p class="section-subtitle">
+          Actividades de prevención, capacitación y gestión de seguridad en 
+          organizaciones reales.
+        </p>
+      </div>
+      <div class="gallery-grid">
+        {galeria.map((g) => (
+          <div class="gallery-item">
+            <img src={g.img} alt={g.titulo} />
+            <div class="gallery-caption">
+              <div class="gallery-tag">{g.tag}</div>
+              <div class="gallery-title">{g.titulo}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Beneficios</span>
+        <h2 class="section-title">¿Por qué elegirnos?</h2>
+        <p class="section-subtitle">
+          Más de 20 años de experiencia en seguridad y salud ocupacional nos respaldan 
+          en la protección de trabajadores en todo Chile.
+        </p>
+      </div>
+      <div class="benefits-grid">
+        {beneficios.map((b) => (
+          <div class="benefit-card">
+            <div class="benefit-icon" set:html={b.icono}></div>
+            <h3>{b.titulo}</h3>
+            <p>{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- METODOLOGÍA -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Metodología</span>
+        <h2 class="section-title">Cómo trabajamos</h2>
+        <p class="section-subtitle">
+          Un proceso estructurado basado en el ciclo PHVA (Planificar-Hacer-Verificar-Actuar) 
+          que asegura la mejora continua de tu sistema de SST.
+        </p>
+      </div>
+      <div class="methodology-steps">
+        <div class="methodology-step">
+          <div class="methodology-number">1</div>
+          <h4>Diagnóstico SST</h4>
+          <p>Evaluamos tu situación actual: matriz IPER, documentación, cultura preventiva, estadísticas de accidentabilidad y brechas normativas.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">2</div>
+          <h4>Plan de trabajo</h4>
+          <p>Diseñamos un plan priorizado con objetivos medibles, cronograma, responsables y recursos necesarios, alineado a DS 44 e ISO 45001.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">3</div>
+          <h4>Implementación</h4>
+          <p>Ejecutamos el plan: elaboración documental, capacitación, inspecciones, constitución de CPHS y puesta en marcha de controles operacionales.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">4</div>
+          <h4>Seguimiento y mejora</h4>
+          <p>Medimos indicadores (tasa de frecuencia, gravedad, ausentismo), realizamos auditorías internas y ajustamos el sistema para la mejora continua.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>¿Necesitas fortalecer tu gestión de SST?</h2>
+          <p>
+            Contáctanos hoy mismo y descubre cómo podemos ayudarte a reducir la 
+            accidentabilidad, cumplir con la normativa vigente y construir una cultura 
+            preventiva sólida en tu organización.
+          </p>
+          <div class="contact-channels">
+            <a href="mailto:seprevin@gmail.com" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Correo electrónico</div>
+                <div class="contact-channel-value">seprevin@gmail.com</div>
+              </div>
+            </a>
+            <a href="https://wa.me/56954025756" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">WhatsApp principal</div>
+                <div class="contact-channel-value">+56 9 5402 5756</div>
+              </div>
+            </a>
+            <a href="https://wa.me/56984309798" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Teléfono alternativo</div>
+                <div class="contact-channel-value">+56 9 8430 9798</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <h3>Solicitar diagnóstico SST</h3>
+          <form name="contacto-seguridad-salud" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contacto-seguridad-salud" />
+            <p hidden><input name="bot-field" /></p>
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Por favor ingresa tu nombre completo" />
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa / organización</label>
+              <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" name="telefono" required placeholder="+56 9 1234 5678" />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" required placeholder="correo@empresa.com" />
+            </div>
+            <div class="form-group">
+              <label for="servicio">Servicio de interés *</label>
+              <select id="servicio" name="servicio" required>
+                <option value="">Selecciona una opción</option>
+                <option value="matriz-iper">Matriz IPER / Evaluación de riesgos</option>
+                <option value="riohs">Reglamento Interno (RIOHS)</option>
+                <option value="plan-emergencia">Plan de Emergencia</option>
+                <option value="procedimientos">Procedimientos de Trabajo Seguro (PTS)</option>
+                <option value="iso-45001">Implementación ISO 45001</option>
+                <option value="capacitacion">Capacitación en SST</option>
+                <option value="asesoria-continua">Asesoría continua en SST</option>
+                <option value="diagnostico-integral">Diagnóstico integral SST</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="trabajadores">Número de trabajadores</label>
+              <input type="text" id="trabajadores" name="trabajadores" placeholder="Ej: 50, 200, 500+" />
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje breve</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos brevemente tu necesidad o situación actual"></textarea>
+            </div>
+            <button type="submit" class="form-submit">Enviar solicitud →</button>
+            <p class="form-privacy">
+              Al enviar, aceptas nuestra <a href="/privacidad">política de privacidad</a> y el tratamiento de tus datos.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</ServiceLayout>

@@ -1,0 +1,455 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const incluidos = [
+  'Acompañamiento técnico continuo en seguridad y salud ocupacional',
+  'Soporte en gestión ambiental y cumplimiento de RCA',
+  'Asesoría en sistemas de gestión ISO 9001, 14001 y 45001',
+  'Actualización documental conforme a cambios normativos',
+  'Preparación para auditorías internas y externas',
+  'Apoyo en fiscalizaciones de la SEREMI de Salud y SMA',
+  'Capacitación continua del personal clave',
+  'Revisión y actualización de matrices de riesgos',
+  'Asesoría en investigación de accidentes e incidentes',
+  'Soporte en implementación de mejoras continuas',
+  'Acompañamiento en procesos de certificación'
+];
+
+const modalidades = [
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>', nombre: 'Asesoría Puntual', tipo: 'Por horas o proyectos específicos', desc: 'Soporte técnico para situaciones específicas, consultas puntuales o proyectos acotados con entregables definidos.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>', nombre: 'Acompañamiento Continuo', tipo: 'Mensual o anual', desc: 'Soporte técnico continuo con horas mensuales asignadas, reuniones periódicas y acompañamiento en la gestión diaria.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>', nombre: 'Soporte Remoto', tipo: 'Virtual y telefónico', desc: 'Asesoría a distancia mediante videollamadas, correo electrónico y soporte telefónico para consultas y revisiones.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>', nombre: 'Presencial en Terreno', tipo: 'Visitas programadas', desc: 'Visitas técnicas programadas a tus instalaciones para inspecciones, capacitaciones presenciales y reuniones de seguimiento.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>', nombre: 'Modalidad Híbrida', tipo: 'Combinación remota y presencial', desc: 'Combinación de soporte remoto continuo con visitas presenciales programadas, optimizando costos y eficacia.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>', nombre: 'Plan Integral', tipo: 'Servicio completo personalizado', desc: 'Plan integral que combina todas las modalidades según las necesidades específicas de tu organización y proyectos.' }
+];
+
+const planes = [
+  {
+    nombre: 'Asesoría Puntual',
+    tagline: 'Para necesidades específicas y acotadas',
+    destacado: false,
+    features: [
+      'Horas de consultoría según requerimiento',
+      'Consultas técnicas con respuesta garantizada',
+      'Preparación para auditorías o inspecciones específicas',
+      'Entregables definidos por proyecto',
+      'Sin compromiso mensual'
+    ]
+  },
+  {
+    nombre: 'Acompañamiento Continuo',
+    tagline: 'El equilibrio ideal entre costo y cobertura',
+    destacado: true,
+    features: [
+      'Horas mensuales asignadas a tu organización',
+      'Reuniones periódicas de seguimiento',
+      'Soporte remoto continuo (mail, video, teléfono)',
+      'Actualización documental y de matrices de riesgos',
+      'Preparación continua para auditorías y fiscalizaciones',
+      'Alertas de cambios normativos aplicables'
+    ]
+  },
+  {
+    nombre: 'Plan Integral',
+    tagline: 'Cobertura total para operaciones críticas',
+    destacado: false,
+    features: [
+      'Todo lo del Acompañamiento Continuo',
+      'Visitas presenciales programadas en terreno',
+      'Capacitación continua del personal clave',
+      'Acompañamiento en procesos de certificación',
+      'Equipo senior dedicado (SST + ambiental + sistemas)'
+    ]
+  }
+];
+
+const normativa = [
+  { codigo: 'DS 44', titulo: 'Reglamento de Gestión de SST', desc: 'Acompañamiento en la implementación y mantenimiento del Sistema de Gestión de Seguridad y Salud en el Trabajo.' },
+  { codigo: 'Ley 16.744', titulo: 'Seguro contra Accidentes del Trabajo', desc: 'Soporte en el cumplimiento de las obligaciones derivadas del seguro obligatorio contra accidentes y enfermedades profesionales.' },
+  { codigo: 'ISO 45001', titulo: 'Sistema de Gestión de SST', desc: 'Acompañamiento en la implementación, mantenimiento y mejora continua del sistema de gestión de seguridad y salud.' },
+  { codigo: 'Ley 19.300', titulo: 'Bases Generales del Medio Ambiente', desc: 'Soporte en el cumplimiento de las obligaciones ambientales derivadas del SEIA y las RCA aprobadas.' },
+  { codigo: 'DS 594', titulo: 'Condiciones Sanitarias y Ambientales', desc: 'Asesoría en el cumplimiento de las condiciones sanitarias y ambientales básicas en los lugares de trabajo.' },
+  { codigo: 'Ley 20.417', titulo: 'Sistema de Fiscalización Ambiental', desc: 'Preparación y apoyo en procesos de fiscalización ante la Superintendencia del Medio Ambiente (SMA).' }
+];
+
+const beneficios = [
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>', titulo: 'Equipo senior', desc: 'Profesionales con más de 20 años de experiencia en seguridad, salud ocupacional, gestión ambiental y sistemas de gestión.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>', titulo: 'Respuesta rápida', desc: 'Atención oportuna a consultas y situaciones urgentes, con tiempos de respuesta garantizados según el nivel de servicio contratado.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', titulo: 'Cumplimiento asegurado', desc: 'Acompañamiento continuo que asegura el cumplimiento normativo actualizado, evitando sanciones y multas.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>', titulo: 'Enfoque integral', desc: 'Visión integrada de seguridad, salud, ambiente y sistemas de gestión, evitando soluciones fragmentadas.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>', titulo: 'Costos optimizados', desc: 'Modalidades flexibles que se adaptan a tu presupuesto, optimizando recursos sin sacrificar calidad técnica.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>', titulo: 'Mejora continua', desc: 'Acompañamiento orientado a la mejora continua de tus sistemas de gestión, no solo al cumplimiento mínimo.' }
+];
+---
+
+<ServiceLayout title="Asesoría y Acompañamiento Continuo" description="Soporte técnico integral para tu operación en seguridad, salud ocupacional, gestión ambiental y sistemas de gestión.">
+
+<style>
+  /* Estilos únicos: Tabla comparativa de planes */
+  .plans-section { background: var(--color-bg-dark); padding: 7rem 0; color: #fff; }
+  .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; align-items: stretch; }
+  .plan-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .plan-card:hover { transform: translateY(-6px); }
+  .plan-featured {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(201, 162, 39, 0.55);
+    position: relative;
+    box-shadow: 0 30px 60px -20px rgba(201, 162, 39, 0.2);
+  }
+  .plan-badge {
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-highlight);
+    color: var(--color-primary);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.375rem 1.125rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .plan-name { font-family: var(--font-heading); font-size: 1.5rem; color: #fff; }
+  .plan-tagline { font-size: 0.875rem; color: rgba(255,255,255,0.6); margin: 0.5rem 0 2rem; line-height: 1.6; }
+  .plan-features { list-style: none; margin: 0 0 2.5rem; display: flex; flex-direction: column; gap: 0.9375rem; flex-grow: 1; }
+  .plan-features li { display: flex; gap: 0.75rem; font-size: 0.9375rem; color: rgba(255,255,255,0.8); line-height: 1.6; }
+  .plan-features li::before { content: '✓'; color: var(--color-highlight); font-weight: 700; flex-shrink: 0; }
+  .plan-cta {
+    display: block;
+    text-align: center;
+    padding: 0.9375rem 1.5rem;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: all var(--transition-base);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+  }
+  .plan-cta:hover { border-color: #fff; background: rgba(255,255,255,0.08); color: #fff; }
+  .plan-cta-featured { background: var(--color-highlight); border-color: var(--color-highlight); color: var(--color-primary); }
+  .plan-cta-featured:hover { background: #b8921f; border-color: #b8921f; color: var(--color-primary); transform: translateY(-1px); }
+
+  @media (max-width: 1024px) {
+    .plans-grid { grid-template-columns: 1fr; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .plan-featured { order: -1; }
+  }
+</style>
+
+  <!-- HERO -->
+  <section class="service-hero">
+    <div class="service-hero-bg">
+      <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?w=1600&q=80" alt="Alianza estratégica entre consultores y empresa" />
+    </div>
+    <div class="container">
+      <div class="service-hero-content">
+        <div class="service-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Servicio especializado
+        </div>
+        <h1>Asesoría y Acompañamiento Continuo</h1>
+        <p class="service-hero-subtitle">Soporte técnico integral para tu operación</p>
+        <p class="service-hero-description">
+          Ofrecemos acompañamiento técnico continuo para administraciones, empresas y 
+          proyectos, combinando soporte preventivo, ambiental y de sistemas de gestión. 
+          Trabajamos en modalidad puntual o continua, adaptándonos a las necesidades 
+          específicas de tu organización, cumpliendo DS 44, Ley 16.744 e ISO 45001.
+        </p>
+        <div class="service-hero-actions">
+          <a href="#contacto" class="btn btn-primary">Solicitar cotización</a>
+          <a href="https://wa.me/56954025756?text=Hola%20SEPREVIN,%20me%20interesa%20el%20servicio%20de%20Asesor%C3%ADa%20y%20Acompa%C3%B1amiento" class="btn btn-secondary">Consultar ahora</a>
+        </div>
+        <div class="service-hero-stats">
+          <div><div class="service-stat-number">24/7</div><div class="service-stat-label">Soporte disponible</div></div>
+          <div><div class="service-stat-number">20+</div><div class="service-stat-label">Años de experiencia</div></div>
+          <div><div class="service-stat-number">100%</div><div class="service-stat-label">Satisfacción cliente</div></div>
+          <div><div class="service-stat-number">100%</div><div class="service-stat-label">Cumplimiento normativo</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE EL SERVICIO -->
+  <section class="section">
+    <div class="container">
+      <div class="service-about">
+        <div class="service-about-content">
+          <span class="section-label">Sobre el servicio</span>
+          <h2>Acompañamiento técnico integral</h2>
+          <p>
+            Nos integramos a tu equipo como un socio estratégico, brindando soporte técnico 
+            continuo en seguridad, salud ocupacional, gestión ambiental y sistemas de gestión, 
+            asegurando el cumplimiento normativo y la mejora continua.
+          </p>
+          <p>
+            Ofrecemos un servicio flexible que se adapta a las necesidades de tu organización, 
+            desde asesorías puntuales hasta acompañamiento continuo, integrando todas las áreas 
+            de gestión de riesgos, prevención y cumplimiento normativo.
+          </p>
+        </div>
+        <div class="service-about-image">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80" alt="Reunión de acompañamiento técnico con cliente" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Servicios incluidos</span>
+        <h2 class="section-title">¿Qué incluye nuestro servicio?</h2>
+        <p class="section-subtitle">
+          Un servicio flexible que se adapta a las necesidades de tu organización, desde 
+          asesorías puntuales hasta acompañamiento continuo.
+        </p>
+      </div>
+      <div class="services-list">
+        {incluidos.map((item) => (
+          <div class="service-list-item">
+            <div class="service-list-check">✓</div>
+            <div>{item}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MODALIDADES -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Modalidades</span>
+        <h2 class="section-title">Modalidades de acompañamiento</h2>
+        <p class="section-subtitle">
+          Diferentes formas de trabajar juntos, adaptadas a las necesidades específicas 
+          de tu organización y presupuesto.
+        </p>
+      </div>
+      <div class="modalities-grid">
+        {modalidades.map((m) => (
+          <div class="modality-card">
+            <div class="modality-icon" set:html={m.icono}></div>
+            <h3>{m.nombre}</h3>
+            <div class="modality-type">{m.tipo}</div>
+            <p>{m.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARATIVA DE PLANES (ELEMENTO ÚNICO) -->
+  <section class="plans-section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label" style="color: var(--color-highlight);">Niveles de servicio</span>
+        <h2 style="color: #fff;" class="section-title">Elige cómo quieres que te acompañemos</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.65);">
+          Tres niveles de compromiso diseñados para distintas etapas y criticidades 
+          operativas. Todos incluyen respaldo de nuestro equipo senior.
+        </p>
+      </div>
+
+      <div class="plans-grid">
+        {planes.map((p) => (
+          <div class={`plan-card ${p.destacado ? 'plan-featured' : ''}`}>
+            {p.destacado && <div class="plan-badge">Más contratado</div>}
+            <div class="plan-name">{p.nombre}</div>
+            <div class="plan-tagline">{p.tagline}</div>
+            <ul class="plan-features">
+              {p.features.map((f) => (
+                <li>{f}</li>
+              ))}
+            </ul>
+            <a href="#contacto" class={`plan-cta ${p.destacado ? 'plan-cta-featured' : ''}`}>Cotizar este plan</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- MARCO NORMATIVO -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Marco normativo</span>
+        <h2 class="section-title">Cumplimiento normativo en asesoría técnica</h2>
+        <p class="section-subtitle">
+          Nuestro acompañamiento asegura el cumplimiento de toda la normativa chilena 
+          vigente en seguridad, salud ocupacional y gestión ambiental.
+        </p>
+      </div>
+      <div class="normative-grid">
+        {normativa.map((n) => (
+          <div class="normative-card">
+            <div class="normative-badge">{n.codigo}</div>
+            <h4>{n.titulo}</h4>
+            <p>{n.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Beneficios</span>
+        <h2 class="section-title">¿Por qué elegirnos?</h2>
+        <p class="section-subtitle">
+          Más de 20 años de experiencia nos respaldan en el acompañamiento técnico 
+          continuo de empresas y proyectos en Chile.
+        </p>
+      </div>
+      <div class="benefits-grid">
+        {beneficios.map((b) => (
+          <div class="benefit-card">
+            <div class="benefit-icon" set:html={b.icono}></div>
+            <h3>{b.titulo}</h3>
+            <p>{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- METODOLOGÍA -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Metodología</span>
+        <h2 class="section-title">Cómo trabajamos</h2>
+        <p class="section-subtitle">
+          Un proceso estructurado que asegura un acompañamiento técnico efectivo 
+          y orientado a resultados.
+        </p>
+      </div>
+      <div class="methodology-steps">
+        <div class="methodology-step">
+          <div class="methodology-number">1</div>
+          <h4>Diagnóstico inicial</h4>
+          <p>Evaluamos la situación actual de tu organización en seguridad, salud, ambiente y sistemas de gestión, identificando brechas y prioridades.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">2</div>
+          <h4>Plan de acompañamiento</h4>
+          <p>Diseñamos un plan personalizado de acompañamiento técnico, definiendo modalidad, frecuencia, alcance y entregables según tus necesidades.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">3</div>
+          <h4>Ejecución continua</h4>
+          <p>Implementamos el plan de acompañamiento, brindando soporte técnico continuo, realizando seguimiento y ajustando según evolución.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">4</div>
+          <h4>Mejora continua</h4>
+          <p>Evaluamos periódicamente los resultados, identificamos oportunidades de mejora y ajustamos el plan para maximizar el valor entregado.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>¿Necesitas acompañamiento técnico continuo?</h2>
+          <p>
+            Contáctanos hoy mismo y descubre cómo podemos ayudarte a mantener el 
+            cumplimiento normativo y mejorar continuamente tu gestión de riesgos, 
+            prevención y sistemas de gestión.
+          </p>
+          <div class="contact-channels">
+            <a href="mailto:seprevin@gmail.com" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Correo electrónico</div>
+                <div class="contact-channel-value">seprevin@gmail.com</div>
+              </div>
+            </a>
+            <a href="https://wa.me/56954025756" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">WhatsApp principal</div>
+                <div class="contact-channel-value">+56 9 5402 5756</div>
+              </div>
+            </a>
+            <a href="https://wa.me/56984309798" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Teléfono alternativo</div>
+                <div class="contact-channel-value">+56 9 8430 9798</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <h3>Solicitar cotización de acompañamiento</h3>
+          <form name="contacto-asesoria" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contacto-asesoria" />
+            <p hidden><input name="bot-field" /></p>
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Por favor ingresa tu nombre completo" />
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa / organización</label>
+              <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" name="telefono" required placeholder="+56 9 1234 5678" />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" required placeholder="correo@empresa.com" />
+            </div>
+            <div class="form-group">
+              <label for="servicio">Modalidad de interés *</label>
+              <select id="servicio" name="servicio" required>
+                <option value="">Selecciona una opción</option>
+                <option value="asesoria-puntual">Asesoría puntual</option>
+                <option value="acompanamiento-continuo">Acompañamiento continuo</option>
+                <option value="soporte-remoto">Soporte remoto</option>
+                <option value="presencial-terreno">Presencial en terreno</option>
+                <option value="modalidad-hibrida">Modalidad híbrida</option>
+                <option value="plan-integral">Plan integral</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje breve</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos brevemente sobre tu necesidad de acompañamiento"></textarea>
+            </div>
+            <button type="submit" class="form-submit">Enviar solicitud →</button>
+            <p class="form-privacy">
+              Al enviar, aceptas nuestra <a href="/privacidad">política de privacidad</a> y el tratamiento de tus datos.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</ServiceLayout>

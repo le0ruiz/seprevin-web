@@ -1,0 +1,400 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const incluidos = [
+  'Análisis territorial con QGIS y GEE (mapas temáticos, superposición, buffers)',
+  'Procesamiento de imágenes satelitales (Sentinel, Landsat, Planet)',
+  'Google Earth Engine para análisis a gran escala y series temporales',
+  'Modelos de Machine Learning aplicados a clasificación de uso de suelo',
+  'Automatización de flujos de trabajo con Python (GeoPandas, Rasterio, Scikit-learn)',
+  'Cartografía ambiental para estudios de impacto (EIA/DIA)',
+  'Monitoreo de cambios de cobertura vegetal y deforestación',
+  'Análisis de riesgo territorial (inundaciones, incendios, deslizamientos)',
+  'Generación de indicadores ambientales geoespaciales',
+  'Dashboards interactivos con datos espaciales',
+  'Capacitación en herramientas SIG y teledetección'
+];
+
+const stack = [
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>', nombre: 'QGIS', tipo: 'SIG de código abierto', desc: 'Plataforma líder para análisis geoespacial, cartografía y gestión de datos vectoriales y raster.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>', nombre: 'Google Earth Engine', tipo: 'Análisis en la nube', desc: 'Procesamiento de petabytes de datos satelitales para series temporales a gran escala.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>', nombre: 'Python', tipo: 'GeoPandas · Rasterio · Scikit-learn', desc: 'Automatización de flujos, análisis estadístico y machine learning aplicado al territorio.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>', nombre: 'Sentinel / Landsat', tipo: 'Imágenes satelitales', desc: 'Datos gratuitos de alta resolución para monitoreo ambiental, agrícola y urbano.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/></svg>', nombre: 'Machine Learning', tipo: 'IA aplicada al territorio', desc: 'Clasificación de cobertura, detección de cambios y modelos predictivos.' }
+];
+
+const galeria = [
+  { img: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800&q=80', tag: 'Teledetección', titulo: 'Análisis multitemporal' },
+  { img: 'https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=80', tag: 'SIG', titulo: 'Cartografía ambiental' },  { img: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80', tag: 'Datos', titulo: 'Dashboards interactivos' },
+  { img: 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80', tag: 'Automatización', titulo: 'Scripts en Python' },
+  { img: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80', tag: 'Satélites', titulo: 'Datos Sentinel y Landsat' },
+  { img: 'https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?w=800&q=80', tag: 'IA', titulo: 'Machine Learning' }
+];
+
+const beneficios = [
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>', titulo: 'Visión territorial', desc: 'Integramos el componente espacial en todas las decisiones ambientales y de gestión de riesgos.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>', titulo: 'Análisis avanzado', desc: 'Machine learning y automatización para procesar grandes volúmenes de datos geoespaciales.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>', titulo: 'Resultados rápidos', desc: 'Flujos automatizados que reducen tiempos de análisis de semanas a horas.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>', titulo: 'Entregables profesionales', desc: 'Mapas, dashboards y reportes listos para servicios evaluadores y stakeholders.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>', titulo: 'Transferencia de conocimiento', desc: 'Capacitamos a tu equipo en herramientas SIG para que mantengan autonomía.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>', titulo: 'Tecnología de punta', desc: 'Las mismas herramientas de las grandes consultoras internacionales, a costo accesible.' }
+];
+---
+
+<ServiceLayout title="SIG, Teledetección e IA Aplicada" description="Análisis territorial con QGIS, Google Earth Engine, teledetección y Python para decisiones con más contexto.">
+
+<style>
+  /* Estilos únicos de esta página */
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .gallery-item { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4/3; box-shadow: var(--shadow-soft); }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(to top, rgba(10,25,41,0.92), transparent); color: #fff; }
+  .gallery-tag { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.75; }
+  .gallery-title { font-weight: 600; margin-top: 0.25rem; font-size: 0.9375rem; }
+
+  .code-section { background: var(--color-bg-dark); padding: 7rem 0; color: #fff; }
+  .code-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4rem; align-items: center; }
+  .code-window { background: #0d1b2a; border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 40px 80px -20px rgba(0,0,0,0.5); }
+  .code-header { display: flex; align-items: center; gap: 0.5rem; padding: 0.875rem 1.25rem; background: rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot-red { background: #ff5f57; } .dot-yellow { background: #febc2e; } .dot-green { background: #28c840; }
+  .code-title { margin-left: 0.75rem; font-size: 0.8125rem; color: rgba(255,255,255,0.5); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .code-body { padding: 1.75rem; font-size: 0.8125rem; line-height: 1.9; color: #e2e8f0; overflow-x: auto; margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .c-com { color: #64748b; font-style: italic; }
+  .c-key { color: #7dd3fc; }
+  .c-str { color: #86efac; }
+  .code-points { list-style: none; margin-top: 2rem; }
+  .code-points li { display: flex; gap: 0.875rem; margin-bottom: 1.25rem; font-size: 1rem; color: rgba(255,255,255,0.8); line-height: 1.7; }
+  .code-points li::before { content: '→'; color: var(--color-secondary); flex-shrink: 0; }
+
+  @media (max-width: 1024px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .code-layout { grid-template-columns: 1fr; gap: 3rem; }
+  }
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+  <!-- HERO -->
+  <section class="service-hero">
+    <div class="service-hero-bg">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600&q=80" alt="Vista satelital de la Tierra" />
+    </div>
+    <div class="container">
+      <div class="service-hero-content">
+        <div class="service-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          Servicio especializado
+        </div>
+        <h1>SIG, Teledetección e IA Aplicada</h1>
+        <p class="service-hero-subtitle">Decisiones con más contexto territorial</p>
+        <p class="service-hero-description">
+          Usamos QGIS, Google Earth Engine, teledetección satelital y Python para 
+          transformar datos geoespaciales en decisiones estratégicas. Integramos inteligencia 
+          artificial al análisis territorial para entregar insights accionables en gestión 
+          ambiental, prevención y planificación.
+        </p>
+        <div class="service-hero-actions">
+          <a href="#contacto" class="btn btn-primary">Solicitar análisis territorial</a>
+          <a href="https://wa.me/56954025756?text=Hola%20SEPREVIN,%20me%20interesa%20el%20servicio%20de%20SIG%20y%20Teledetecci%C3%B3n" class="btn btn-secondary">Consultar ahora</a>
+        </div>
+        <div class="service-hero-stats">
+          <div><div class="service-stat-number">QGIS</div><div class="service-stat-label">Análisis geoespacial</div></div>
+          <div><div class="service-stat-number">GEE</div><div class="service-stat-label">Google Earth Engine</div></div>
+          <div><div class="service-stat-number">Python</div><div class="service-stat-label">Automatización e IA</div></div>
+          <div><div class="service-stat-number">ML</div><div class="service-stat-label">Machine Learning</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE EL SERVICIO -->
+  <section class="section">
+    <div class="container">
+      <div class="service-about">
+        <div class="service-about-content">
+          <span class="section-label">Sobre el servicio</span>
+          <h2>Análisis territorial con tecnología de punta</h2>
+          <p>
+            Combinamos Sistemas de Información Geográfica (SIG), teledetección satelital e 
+            inteligencia artificial para transformar datos espaciales en decisiones estratégicas 
+            para tu operación.
+          </p>
+          <p>
+            Desde la caracterización ambiental de un proyecto minero hasta el monitoreo de 
+            cambios de uso de suelo, nuestras soluciones geoespaciales aportan contexto, 
+            precisión y velocidad a la toma de decisiones.
+          </p>
+        </div>
+        <div class="service-about-image">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Analista trabajando con datos geoespaciales" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Servicios incluidos</span>
+        <h2 class="section-title">¿Qué incluye nuestro servicio?</h2>
+        <p class="section-subtitle">
+          Soluciones geoespaciales completas, desde la captura de datos hasta la 
+          automatización con inteligencia artificial.
+        </p>
+      </div>
+      <div class="services-list">
+        {incluidos.map((item) => (
+          <div class="service-list-item">
+            <div class="service-list-check">✓</div>
+            <div>{item}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTOMATIZACIÓN (ELEMENTO ÚNICO) -->
+  <section class="code-section">
+    <div class="container">
+      <div class="code-layout">
+        <div>
+          <span class="section-label" style="color: var(--color-secondary);">Automatización en acción</span>
+          <h2 style="color: #fff; margin-bottom: 1.5rem;">Código que trabaja por ti</h2>
+          <p style="color: rgba(255,255,255,0.75); font-size: 1.0625rem; line-height: 1.8;">
+            No entregamos solo mapas: construimos flujos de trabajo automatizados que tu 
+            equipo puede ejecutar una y otra vez, reduciendo errores humanos y tiempos 
+            de procesamiento.
+          </p>
+          <ul class="code-points">
+            <li>Flujos reproducibles y versionados en Git</li>
+            <li>Procesamiento de cientos de imágenes en minutos</li>
+            <li>Modelos predictivos validados con datos de terreno</li>
+            <li>Resultados exportables a QGIS, ArcGIS y dashboards web</li>
+          </ul>
+        </div>
+        <div class="code-window">
+          <div class="code-header">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+            <span class="code-title">analisis_ndvi.py</span>
+          </div>
+          <pre class="code-body"><code><span class="c-com"># Análisis NDVI automatizado con Google Earth Engine</span>
+<span class="c-key">import</span> ee
+<span class="c-key">import</span> geopandas <span class="c-key">as</span> gpd
+
+ee.Initialize()
+
+<span class="c-com"># Imágenes Sentinel-2 con baja cobertura de nubes</span>
+coleccion = (ee.ImageCollection(<span class="c-str">'COPERNICUS/S2_SR'</span>)
+    .filterBounds(aoi)
+    .filterDate(<span class="c-str">'2025-01-01'</span>, <span class="c-str">'2025-12-31'</span>)
+    .filter(ee.Filter.lt(<span class="c-str">'CLOUDY_PIXEL_PERCENTAGE'</span>, 20)))
+
+imagen = coleccion.median()
+ndvi = imagen.normalizedDifference([<span class="c-str">'B8'</span>, <span class="c-str">'B4'</span>])</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STACK TECNOLÓGICO -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Stack tecnológico</span>
+        <h2 class="section-title">Herramientas que utilizamos</h2>
+        <p class="section-subtitle">
+          Trabajamos con las plataformas y lenguajes más robustos del mercado geoespacial.
+        </p>
+      </div>
+      <div class="modalities-grid">
+        {stack.map((t) => (
+          <div class="modality-card">
+            <div class="modality-icon" set:html={t.icono}></div>
+            <h3>{t.nombre}</h3>
+            <div class="modality-type">{t.tipo}</div>
+            <p>{t.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Aplicaciones reales</span>
+        <h2 class="section-title">SIG y teledetección en acción</h2>
+        <p class="section-subtitle">
+          Casos de uso de nuestras soluciones geoespaciales en proyectos reales.
+        </p>
+      </div>
+      <div class="gallery-grid">
+        {galeria.map((g) => (
+          <div class="gallery-item">
+            <img src={g.img} alt={g.titulo} />
+            <div class="gallery-caption">
+              <div class="gallery-tag">{g.tag}</div>
+              <div class="gallery-title">{g.titulo}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Beneficios</span>
+        <h2 class="section-title">¿Por qué elegirnos?</h2>
+        <p class="section-subtitle">
+          Combinamos experiencia en consultoría ambiental con dominio técnico de 
+          herramientas geoespaciales de última generación.
+        </p>
+      </div>
+      <div class="benefits-grid">
+        {beneficios.map((b) => (
+          <div class="benefit-card">
+            <div class="benefit-icon" set:html={b.icono}></div>
+            <h3>{b.titulo}</h3>
+            <p>{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- METODOLOGÍA -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Metodología</span>
+        <h2 class="section-title">Cómo trabajamos</h2>
+        <p class="section-subtitle">
+          Un proceso estructurado que asegura resultados técnicos sólidos y aplicables 
+          a la toma de decisiones.
+        </p>
+      </div>
+      <div class="methodology-steps">
+        <div class="methodology-step">
+          <div class="methodology-number">1</div>
+          <h4>Definición del problema</h4>
+          <p>Identificamos la pregunta territorial a responder y definimos datos, escala y herramientas necesarias.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">2</div>
+          <h4>Adquisición de datos</h4>
+          <p>Recolectamos imágenes satelitales, datos vectoriales, información de campo y fuentes secundarias.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">3</div>
+          <h4>Análisis y modelado</h4>
+          <p>Procesamos los datos con SIG, teledetección y modelos de IA para generar productos cartográficos.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">4</div>
+          <h4>Entrega y capacitación</h4>
+          <p>Entregamos resultados, dashboards y capacitación para dar continuidad al análisis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>¿Necesitas análisis territorial avanzado?</h2>
+          <p>
+            Contáctanos hoy mismo y descubre cómo podemos ayudarte a transformar datos 
+            geoespaciales en decisiones estratégicas para tu operación.
+          </p>
+          <div class="contact-channels">
+            <a href="mailto:seprevin@gmail.com" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Correo electrónico</div>
+                <div class="contact-channel-value">seprevin@gmail.com</div>
+              </div>
+            </a>
+            <a href="https://wa.me/56954025756" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">WhatsApp principal</div>
+                <div class="contact-channel-value">+56 9 5402 5756</div>
+              </div>
+            </a>
+            <a href="https://wa.me/56984309798" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Teléfono alternativo</div>
+                <div class="contact-channel-value">+56 9 8430 9798</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <h3>Solicitar análisis territorial</h3>
+          <form name="contacto-sig" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contacto-sig" />
+            <p hidden><input name="bot-field" /></p>
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Por favor ingresa tu nombre completo" />
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa / organización</label>
+              <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" name="telefono" required placeholder="+56 9 1234 5678" />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" required placeholder="correo@empresa.com" />
+            </div>
+            <div class="form-group">
+              <label for="servicio">Servicio de interés *</label>
+              <select id="servicio" name="servicio" required>
+                <option value="">Selecciona una opción</option>
+                <option value="analisis-territorial">Análisis territorial</option>
+                <option value="teledeteccion">Teledetección satelital</option>
+                <option value="machine-learning">Machine Learning aplicado</option>
+                <option value="cartografia-ambiental">Cartografía ambiental (EIA/DIA)</option>
+                <option value="monitoreo-cambios">Monitoreo de cambios</option>
+                <option value="dashboard">Dashboard geoespacial</option>
+                <option value="capacitacion-sig">Capacitación SIG</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje breve</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos brevemente sobre tu necesidad de análisis territorial"></textarea>
+            </div>
+            <button type="submit" class="form-submit">Enviar solicitud →</button>
+            <p class="form-privacy">
+              Al enviar, aceptas nuestra <a href="/privacidad">política de privacidad</a> y el tratamiento de tus datos.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</ServiceLayout>

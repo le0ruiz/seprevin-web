@@ -1,0 +1,428 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const incluidos = [
+  'Elaboración de Líneas Base Ambientales (flora, fauna, suelo, agua, aire, ruido, paisaje)',
+  'Evaluación de Impacto Ambiental (EIA) y Declaración de Impacto Ambiental (DIA)',
+  'Ingreso y tramitación ante el Sistema de Evaluación de Impacto Ambiental (SEIA)',
+  'Seguimiento e implementación de Resolución de Calificación Ambiental (RCA)',
+  'Planes de Manejo Ambiental (PMA) y Planes de Abandono',
+  'Monitoreos ambientales: calidad de agua, aire, suelo, ruido y biodiversidad',
+  'Estudios de biodiversidad y caracterización de ecosistemas',
+  'Gestión de residuos sólidos y peligrosos',
+  'Auditorías ambientales y debido diligence',
+  'Asesoría en cumplimiento de la Ley 19.300 y normativa sectorial',
+  'Apoyo en procesos de fiscalización ante la Superintendencia del Medio Ambiente (SMA)'
+];
+
+const normativa = [
+  { codigo: 'Ley 19.300', titulo: 'Bases Generales del Medio Ambiente', desc: 'Marco legal fundamental que establece el SEIA y los instrumentos de gestión ambiental en Chile.' },
+  { codigo: 'DS 40/2012', titulo: 'Reglamento del SEIA', desc: 'Reglamenta el Sistema de Evaluación de Impacto Ambiental y los procedimientos para la evaluación de proyectos.' },
+  { codigo: 'DS 136/2012', titulo: 'Reglamento de Participación Ciudadana', desc: 'Establece el mecanismo de participación ciudadana en el proceso de evaluación ambiental de proyectos.' },
+  { codigo: 'Ley 20.417', titulo: 'Sistema de Fiscalización Ambiental', desc: 'Crea la Superintendencia del Medio Ambiente (SMA) y el Servicio de Evaluación Ambiental (SEA).' },
+  { codigo: 'DS 144/2012', titulo: 'Emisiones Atmosféricas', desc: 'Regula las emisiones de contaminantes atmosféricos desde fuentes fijas, con límites y métodos de medición.' },
+  { codigo: 'Ley 20.283', titulo: 'Recuperación del Bosque Nativo', desc: 'Establece normas para la protección y fomento del bosque nativo, crucial para proyectos en zonas forestales.' }
+];
+
+const indicadores = [
+  { nombre: 'Cumplimiento RCA', valor: 98, meta: 'Meta: 100%', estado: 'Cumplido' },
+  { nombre: 'Reducción Emisiones CO₂', valor: 85, meta: 'Meta: 90%', estado: 'En progreso' },
+  { nombre: 'Gestión de Residuos', valor: 92, meta: 'Meta: 95%', estado: 'En progreso' },
+  { nombre: 'Monitoreo de Agua', valor: 100, meta: 'Meta: 100%', estado: 'Cumplido' },
+  { nombre: 'Control de Ruido', valor: 88, meta: 'Meta: 95%', estado: 'En progreso' },
+  { nombre: 'Biodiversidad', valor: 95, meta: 'Meta: 100%', estado: 'En progreso' }
+];
+
+const dashStats = [
+  { numero: '24', label: 'Monitoreos realizados' },
+  { numero: '156', label: 'Puntos de muestreo' },
+  { numero: '12', label: 'Planes de manejo' },
+  { numero: '0', label: 'No conformidades' }
+];
+
+const galeria = [
+  { img: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800&q=80', tag: 'Biodiversidad', titulo: 'Flora nativa' },
+  { img: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80', tag: 'Ecosistemas', titulo: 'Evaluación de ecosistemas' },
+  { img: 'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?w=800&q=80', tag: 'Agua', titulo: 'Monitoreo de calidad de agua' },
+  { img: 'https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800&q=80', tag: 'Territorio', titulo: 'Análisis territorial y SIG' },
+  { img: 'https://images.unsplash.com/photo-1518173946687-a4c8892bbd9f?w=800&q=80', tag: 'Fauna', titulo: 'Estudios de fauna' },
+  { img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800&q=80', tag: 'Impacto', titulo: 'Evaluación de impacto ambiental' }
+];
+
+const beneficios = [
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>', titulo: 'Cumplimiento normativo', desc: 'Aseguramos el cumplimiento de la Ley 19.300, DS 40, DS 136 y toda la normativa vigente, evitando sanciones de la SMA.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>', titulo: 'Rigor técnico', desc: 'Estudios con metodologías validadas, datos confiables y análisis científicos que sustentan decisiones regulatorias.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 22c1.25-1.25 2.5-2.5 4-2.5s2.75 1.25 4 2.5 2.75 2.5 4 2.5 2.75-1.25 4-2.5 2.75-2.5 4-2.5"/><path d="M12 2v8"/></svg>', titulo: 'Visión sustentable', desc: 'Integramos la dimensión ambiental con la social y económica, promoviendo operaciones sustentables y responsables.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>', titulo: 'Experiencia multisectorial', desc: 'Minería, energía, infraestructura, industria y servicios: conocemos los desafíos específicos de cada rubro.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>', titulo: 'Acompañamiento continuo', desc: 'No solo entregamos estudios: acompañamos implementación, seguimiento y fiscalización durante todo el ciclo del proyecto.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>', titulo: 'Equipo multidisciplinario', desc: 'Biólogos, ingenieros ambientales, especialistas en SIG y profesionales con experiencia en SEIA y fiscalización.' }
+];
+---
+
+<ServiceLayout title="Gestión Ambiental y SEIA" description="Consultoría ambiental integral: líneas base, EIA, seguimiento RCA, monitoreos y apoyo técnico en SEIA para proyectos en Chile.">
+
+<style>
+  /* Estilos únicos de esta página: Dashboard ambiental */
+  .dashboard-section { background: var(--color-bg-dark); padding: 7rem 0; color: #fff; }
+  .dashboard-layout { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 4rem; align-items: center; }
+  .dashboard-panel { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius-lg); padding: 2.5rem; }
+  .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+  .dashboard-title { font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.6); }
+  .live-badge { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--color-secondary); }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--color-secondary); animation: pulse-dot 2s infinite; }
+  @keyframes pulse-dot {
+    0% { box-shadow: 0 0 0 0 rgba(0,212,170,0.5); }
+    70% { box-shadow: 0 0 0 10px rgba(0,212,170,0); }
+    100% { box-shadow: 0 0 0 0 rgba(0,212,170,0); }
+  }
+  .progress-row { margin-bottom: 1.5rem; }
+  .progress-header { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.9375rem; margin-bottom: 0.5rem; }
+  .progress-meta { color: rgba(255,255,255,0.5); font-size: 0.8125rem; }
+  .progress-status { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.25rem 0.625rem; border-radius: 100px; }
+  .status-done { background: rgba(0,212,170,0.15); color: var(--color-secondary); }
+  .status-progress { background: rgba(255,184,0,0.15); color: var(--color-accent); }
+  .progress-bar { height: 8px; background: rgba(255,255,255,0.12); border-radius: 100px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--color-secondary), #7dd3fc); }
+  .dashboard-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); }
+  .dash-stat-number { font-family: var(--font-heading); font-size: 2rem; color: #fff; line-height: 1; margin-bottom: 0.375rem; }
+  .dash-stat-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgba(255,255,255,0.55); }
+
+  /* Galería */
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .gallery-item { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4/3; box-shadow: var(--shadow-soft); }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(to top, rgba(10,25,41,0.92), transparent); color: #fff; }
+  .gallery-tag { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.75; }
+  .gallery-title { font-weight: 600; margin-top: 0.25rem; font-size: 0.9375rem; }
+
+  @media (max-width: 1024px) {
+    .dashboard-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .dashboard-stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+  <!-- HERO -->
+  <section class="service-hero">
+    <div class="service-hero-bg">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=80" alt="Bosque nativo chileno" />
+    </div>
+    <div class="container">
+      <div class="service-hero-content">
+        <div class="service-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 22c1.25-1.25 2.5-2.5 4-2.5s2.75 1.25 4 2.5 2.75 2.5 4 2.5 2.75-1.25 4-2.5 2.75-2.5 4-2.5"/><path d="M12 2v8"/></svg>
+          Servicio especializado
+        </div>
+        <h1>Gestión Ambiental y SEIA</h1>
+        <p class="service-hero-subtitle">Cumplimiento normativo con visión sustentable</p>
+        <p class="service-hero-description">
+          Consultoría ambiental integral: líneas base, evaluación de impacto, seguimiento de 
+          Resolución de Calificación Ambiental (RCA), monitoreos y apoyo técnico en el Sistema 
+          de Evaluación de Impacto Ambiental (SEIA) para proyectos de minería, infraestructura, 
+          energía, industria y servicios, cumpliendo la Ley 19.300.
+        </p>
+        <div class="service-hero-actions">
+          <a href="#contacto" class="btn btn-primary">Solicitar cotización ambiental</a>
+          <a href="https://wa.me/56954025756?text=Hola%20SEPREVIN,%20me%20interesa%20el%20servicio%20de%20Gesti%C3%B3n%20Ambiental%20y%20SEIA" class="btn btn-secondary">Consultar ahora</a>
+        </div>
+        <div class="service-hero-stats">
+          <div><div class="service-stat-number">20+</div><div class="service-stat-label">Años en consultoría ambiental</div></div>
+          <div><div class="service-stat-number">SEIA</div><div class="service-stat-label">Tramitación experta</div></div>
+          <div><div class="service-stat-number">100%</div><div class="service-stat-label">Cumplimiento Ley 19.300</div></div>
+          <div><div class="service-stat-number">0</div><div class="service-stat-label">Sanciones SMA</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE EL SERVICIO -->
+  <section class="section">
+    <div class="container">
+      <div class="service-about">
+        <div class="service-about-content">
+          <span class="section-label">Sobre el servicio</span>
+          <h2>Consultoría ambiental integral</h2>
+          <p>
+            Acompañamos a empresas y proyectos en todo el ciclo de vida ambiental, desde la 
+            línea base hasta el cierre, asegurando el cumplimiento normativo y la sustentabilidad 
+            de las operaciones en el contexto chileno.
+          </p>
+          <p>
+            Combinamos rigor científico, experiencia en terreno y dominio normativo para entregar 
+            estudios y asesorías que resisten la fiscalización de la Superintendencia del Medio 
+            Ambiente (SMA) y los servicios evaluadores.
+          </p>
+        </div>
+        <div class="service-about-image">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800&q=80" alt="Evaluación de ecosistemas en terreno" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Servicios incluidos</span>
+        <h2 class="section-title">¿Qué incluye nuestro servicio?</h2>
+        <p class="section-subtitle">
+          Un servicio completo que abarca todas las etapas del proceso ambiental, adaptado a la 
+          normativa chilena y a los requerimientos de cada proyecto y sector productivo.
+        </p>
+      </div>
+      <div class="services-list">
+        {incluidos.map((item) => (
+          <div class="service-list-item">
+            <div class="service-list-check">✓</div>
+            <div>{item}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD AMBIENTAL (ELEMENTO ÚNICO) -->
+  <section class="dashboard-section">
+    <div class="container">
+      <div class="dashboard-layout">
+        <div>
+          <span class="section-label" style="color: var(--color-secondary);">Indicadores de gestión</span>
+          <h2 style="color: #fff; margin-bottom: 1.5rem;">Dashboard de gestión ambiental</h2>
+          <p style="color: rgba(255,255,255,0.75); font-size: 1.0625rem; line-height: 1.8;">
+            Seguimiento continuo de indicadores clave para asegurar el cumplimiento ambiental 
+            y la mejora continua de tu operación. Cada proyecto cuenta con tableros de control 
+            actualizados y auditables.
+          </p>
+          <div class="dashboard-stats">
+            {dashStats.map((s) => (
+              <div>
+                <div class="dash-stat-number">{s.numero}</div>
+                <div class="dash-stat-label">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="dashboard-panel">
+          <div class="dashboard-header">
+            <span class="dashboard-title">Indicadores de cumplimiento ambiental</span>
+            <span class="live-badge"><span class="live-dot"></span> En seguimiento</span>
+          </div>
+          {indicadores.map((ind) => (
+            <div class="progress-row">
+              <div class="progress-header">
+                <span>{ind.nombre} · <strong>{ind.valor}%</strong></span>
+                <span class={`progress-status ${ind.estado === 'Cumplido' ? 'status-done' : 'status-progress'}`}>{ind.estado}</span>
+              </div>
+              <div class="progress-bar">
+                <div class="progress-fill" style={`width: ${ind.valor}%`}></div>
+              </div>
+              <div class="progress-meta" style="margin-top: 0.375rem;">{ind.meta}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARCO NORMATIVO -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Marco normativo</span>
+        <h2 class="section-title">Cumplimiento de la normativa ambiental chilena</h2>
+        <p class="section-subtitle">
+          Aseguramos el cumplimiento de toda la legislación ambiental vigente, evitando 
+          sanciones y garantizando la operatividad de tu proyecto.
+        </p>
+      </div>
+      <div class="normative-grid">
+        {normativa.map((n) => (
+          <div class="normative-card">
+            <div class="normative-badge">{n.codigo}</div>
+            <h4>{n.titulo}</h4>
+            <p>{n.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Contexto del servicio</span>
+        <h2 class="section-title">Gestión ambiental en acción</h2>
+        <p class="section-subtitle">
+          Ecosistemas y actividades donde aplicamos nuestros servicios de gestión ambiental.
+        </p>
+      </div>
+      <div class="gallery-grid">
+        {galeria.map((g) => (
+          <div class="gallery-item">
+            <img src={g.img} alt={g.titulo} />
+            <div class="gallery-caption">
+              <div class="gallery-tag">{g.tag}</div>
+              <div class="gallery-title">{g.titulo}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Beneficios</span>
+        <h2 class="section-title">¿Por qué elegirnos?</h2>
+        <p class="section-subtitle">
+          Más de 20 años de experiencia en consultoría ambiental nos permiten ofrecer 
+          soluciones efectivas, técnicas y normativamente sólidas.
+        </p>
+      </div>
+      <div class="benefits-grid">
+        {beneficios.map((b) => (
+          <div class="benefit-card">
+            <div class="benefit-icon" set:html={b.icono}></div>
+            <h3>{b.titulo}</h3>
+            <p>{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- METODOLOGÍA -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Metodología</span>
+        <h2 class="section-title">Cómo trabajamos</h2>
+        <p class="section-subtitle">
+          Un proceso estructurado que asegura el cumplimiento normativo y la calidad técnica 
+          en cada etapa del proceso ambiental.
+        </p>
+      </div>
+      <div class="methodology-steps">
+        <div class="methodology-step">
+          <div class="methodology-number">1</div>
+          <h4>Caracterización ambiental</h4>
+          <p>Realizamos líneas base completas: flora, fauna, suelo, agua, aire, ruido y paisaje, con metodologías validadas.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">2</div>
+          <h4>Evaluación de impacto</h4>
+          <p>Identificamos y evaluamos los impactos del proyecto, proponiendo medidas de mitigación, compensación y reparación.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">3</div>
+          <h4>Tramitación SEIA</h4>
+          <p>Ingresamos y tramitamos el estudio o declaración ante el SEIA, respondiendo observaciones de los servicios evaluadores.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">4</div>
+          <h4>Seguimiento y monitoreo</h4>
+          <p>Implementamos y damos seguimiento a la RCA, ejecutando los planes de manejo y monitoreos ambientales comprometidos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>¿Necesitas apoyo en tu proyecto ambiental?</h2>
+          <p>
+            Contáctanos hoy mismo y descubre cómo podemos ayudarte a cumplir con la normativa 
+            ambiental y desarrollar tu proyecto de manera sustentable.
+          </p>
+          <div class="contact-channels">
+            <a href="mailto:seprevin@gmail.com" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Correo electrónico</div>
+                <div class="contact-channel-value">seprevin@gmail.com</div>
+              </div>
+            </a>
+            <a href="https://wa.me/56954025756" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">WhatsApp principal</div>
+                <div class="contact-channel-value">+56 9 5402 5756</div>
+              </div>
+            </a>
+            <a href="https://wa.me/56984309798" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Teléfono alternativo</div>
+                <div class="contact-channel-value">+56 9 8430 9798</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <h3>Solicitar diagnóstico ambiental</h3>
+          <form name="contacto-ambiental" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contacto-ambiental" />
+            <p hidden><input name="bot-field" /></p>
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Por favor ingresa tu nombre completo" />
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa / organización</label>
+              <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" name="telefono" required placeholder="+56 9 1234 5678" />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" required placeholder="correo@empresa.com" />
+            </div>
+            <div class="form-group">
+              <label for="servicio">Servicio de interés *</label>
+              <select id="servicio" name="servicio" required>
+                <option value="">Selecciona una opción</option>
+                <option value="linea-base">Línea base ambiental</option>
+                <option value="eia-dia">EIA / DIA</option>
+                <option value="tramitacion-seia">Tramitación SEIA</option>
+                <option value="seguimiento-rca">Seguimiento RCA</option>
+                <option value="monitoreo">Monitoreo ambiental</option>
+                <option value="auditoria">Auditoría ambiental</option>
+                <option value="asesoria-ambiental">Asesoría ambiental continua</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje breve</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos brevemente sobre tu proyecto o necesidad ambiental"></textarea>
+            </div>
+            <button type="submit" class="form-submit">Enviar solicitud →</button>
+            <p class="form-privacy">
+              Al enviar, aceptas nuestra <a href="/privacidad">política de privacidad</a> y el tratamiento de tus datos.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</ServiceLayout>

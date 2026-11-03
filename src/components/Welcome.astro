@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pasos = [
+  { numero: '1', titulo: 'Revisamos tu solicitud', desc: 'Un consultor senior analiza tu necesidad y define el alcance preliminar del diagnóstico.' },
+  { numero: '2', titulo: 'Te contactamos', desc: 'Dentro de 24 horas hábiles te escribimos por teléfono, WhatsApp o correo, según prefieras.' },
+  { numero: '3', titulo: 'Agendamos el diagnóstico', desc: 'Coordinamos una sesión sin costo para evaluar tu situación y proponer un plan realista.' }
+];
+
+const explorar = [
+  { url: '/servicios/seguridad-salud', titulo: 'Seguridad y salud ocupacional', desc: 'Sistemas de seguridad, matrices IPER y planes de emergencia.' },
+  { url: '/servicios/gestion-ambiental', titulo: 'Gestión ambiental y SEIA', desc: 'Líneas base, seguimiento de RCA y tramitación SEIA.' },
+  { url: '/nosotros', titulo: 'Conoce al equipo', desc: 'Más de 20 años de experiencia senior a tu disposición.' }
+];
+---
+
+<BaseLayout title="Solicitud recibida" description="Hemos recibido tu solicitud. El equipo de SEPREVIN te contactará dentro de 24 horas hábiles.">
+
+<style>
+  .welcome-hero { padding: 7rem 0 5rem; text-align: center; background: var(--color-bg-alt); }
+  .check-circle {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 2rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 20px 40px -10px rgba(10, 25, 41, 0.3);
+    animation: pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  @keyframes pop {
+    from { transform: scale(0.4); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .check-circle svg polyline {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: draw 0.5s 0.45s ease forwards;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  .welcome-sub { font-size: 1.125rem; color: var(--color-text-light); max-width: 620px; margin: 1rem auto 0; line-height: 1.8; }
+
+  .next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .next-card { text-align: left; background: #fff; border: 1px solid rgba(10,25,41,0.06); border-radius: var(--radius-md); padding: 2rem; }
+  .next-number {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--color-bg-alt); border: 1px solid rgba(10,25,41,0.1);
+    color: var(--color-primary); font-family: var(--font-heading); font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .next-card h3 { font-size: 1.125rem; margin-bottom: 0.625rem; }
+  .next-card p { font-size: 0.9375rem; color: var(--color-text-light); line-height: 1.7; }
+
+  .explore-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .explore-card {
+    display: block; background: #fff; border: 1px solid rgba(10,25,41,0.06);
+    border-radius: var(--radius-md); padding: 1.75rem;
+    transition: all var(--transition-slow);
+  }
+  .explore-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+  .explore-card h3 { font-size: 1.0625rem; margin-bottom: 0.5rem; }
+  .explore-card p { font-size: 0.875rem; color: var(--color-text-light); line-height: 1.6; }
+
+  @media (max-width: 900px) {
+    .next-grid, .explore-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+  <!-- CONFIRMACIÓN -->
+  <section class="welcome-hero">
+    <div class="container">
+      <div class="check-circle">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <span class="section-label">Solicitud recibida</span>
+      <h1>Gracias por escribirnos</h1>
+      <p class="welcome-sub">
+        Tu solicitud llegó correctamente a nuestro equipo. Un consultor senior de SEPREVIN 
+        revisará tu caso y te contactará dentro de <strong>24 horas hábiles</strong> para 
+        coordinar el diagnóstico sin costo.
+      </p>
+    </div>
+  </section>
+
+  <!-- QUÉ SIGUE -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Qué sigue</span>
+        <h2 class="section-title">Los próximos 3 pasos</h2>
+      </div>
+      <div class="next-grid">
+        {pasos.map((p) => (
+          <div class="next-card">
+            <div class="next-number">{p.numero}</div>
+            <h3>{p.titulo}</h3>
+            <p>{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA URGENCIA -->
+  <section class="contact-section">
+    <div class="container text-center">
+      <h2 style="color: #fff; margin-bottom: 1rem;">¿Tu caso es urgente?</h2>
+      <p style="color: rgba(255,255,255,0.75); font-size: 1.125rem; max-width: 600px; margin: 0 auto 2.5rem;">
+        Si tienes una fiscalización, auditoría o plazo crítico cercano, escríbenos 
+        directamente por WhatsApp y priorizamos tu atención.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="https://wa.me/56954025756?text=Hola%20SEPREVIN,%20acabo%20de%20enviar%20el%20formulario%20y%20mi%20caso%20es%20urgente" class="btn btn-primary">Escribir por WhatsApp</a>
+        <a href="mailto:seprevin@gmail.com" class="btn btn-secondary" style="color: #fff; border-color: rgba(255,255,255,0.3);">Enviar correo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MIENTRAS TANTO -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Mientras esperas</span>
+        <h2 class="section-title">Sigue explorando</h2>
+      </div>
+      <div class="explore-grid">
+        {explorar.map((e) => (
+          <a href={e.url} class="explore-card">
+            <h3>{e.titulo}</h3>
+            <p>{e.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

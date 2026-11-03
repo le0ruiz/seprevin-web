@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Página no encontrada" description="La página que buscas no existe o fue movida.">
+  <section class="section" style="padding: 10rem 0; text-align: center; background: var(--color-bg-alt);">
+    <div class="container">
+      <div style="font-family: var(--font-heading); font-size: 6rem; color: var(--color-primary); line-height: 1;">404</div>
+      <h1 style="margin: 1rem 0;">Página no encontrada</h1>
+      <p style="color: var(--color-text-light); font-size: 1.125rem; max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.8;">
+        El enlace que seguiste no existe o fue movido. Vuelve al inicio o revisa nuestros servicios.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/" class="btn btn-primary">Volver al inicio</a>
+        <a href="/#servicios" class="btn btn-outline">Ver servicios</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

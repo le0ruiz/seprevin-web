@@ -1,0 +1,218 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const compromisos = [
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>', titulo: 'Respuesta en 24 horas hábiles', desc: 'Toda solicitud recibe respuesta de un consultor senior dentro de 24 horas hábiles, con una primera orientación técnica.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>', titulo: 'Diagnóstico sin costo', desc: 'Evaluamos tu situación en gestión de riesgos, prevención, seguridad, salud ocupacional y ambiente sin cargo ni compromiso.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>', titulo: 'Confidencialidad garantizada', desc: 'Tu información operativa y documental se trata con estricta confidencialidad según nuestra política de privacidad.' }
+];
+
+const faq = [
+  { pregunta: '¿Trabajan solo en Santiago?', respuesta: 'No. Tenemos base en Santiago, Región Metropolitana, pero trabajamos a nivel nacional, combinando trabajo remoto y presencial según el tipo de proyecto.' },
+  { pregunta: '¿Atienden organizaciones de distintos tamaños?', respuesta: 'Sí. Apoyamos desde pymes y comunidades hasta grandes contratistas, empresas industriales y organismos públicos, adaptando la profundidad del servicio.' },
+  { pregunta: '¿Pueden ayudar en situaciones urgentes?', respuesta: 'Tenemos experiencia en procesos de regularización y actualización rápida, priorizando acciones que reduzcan riesgos críticos frente a auditorías o inspecciones cercanas.' },
+  { pregunta: '¿El diagnóstico inicial es realmente integral?', respuesta: 'El diagnóstico considera gestión de riesgos, prevención, seguridad, salud ocupacional, documentación, sistemas de gestión y ambiente. A partir de ahí definimos juntos qué líneas abordar primero.' },
+  { pregunta: '¿Cómo se factura el acompañamiento continuo?', respuesta: 'Según la modalidad contratada (puntual, mensual o anual), con propuesta económica clara antes de iniciar. No hay costos ocultos ni renovaciones automáticas.' }
+];
+---
+
+<BaseLayout title="Contacto" description="Contacta a SEPREVIN: diagnóstico integral sin costo en 24 horas hábiles. WhatsApp, correo y formulario directo.">
+
+<style>
+  .faq-list { max-width: 800px; margin: 3rem auto 0; }
+  .faq-item { border-bottom: 1px solid rgba(10, 25, 41, 0.1); }
+  .faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    font-family: var(--font-heading);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-icon { flex-shrink: 0; color: var(--color-accent); transition: transform var(--transition-base); }
+  .faq-item[open] .faq-icon { transform: rotate(45deg); }
+  .faq-answer { padding: 0 0 1.5rem; color: var(--color-text-light); line-height: 1.8; font-size: 0.9375rem; max-width: 680px; }
+</style>
+
+  <!-- HERO -->
+  <section class="service-hero">
+    <div class="service-hero-bg">
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=1600&q=80" alt="Equipo de SEPREVIN planificando junto a un cliente" />
+    </div>
+    <div class="container">
+      <div class="service-hero-content">
+        <div class="service-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Contacto directo
+        </div>
+        <h1>Hablemos de tu proyecto</h1>
+        <p class="service-hero-subtitle">Estamos a un mensaje de distancia</p>
+        <p class="service-hero-description">
+          Solicita un diagnóstico integral sin costo. Evaluamos tu situación actual en 
+          gestión de riesgos, prevención, seguridad, salud ocupacional y ambiente, y 
+          definimos juntos un plan realista.
+        </p>
+        <div class="service-hero-stats">
+          <div><div class="service-stat-number">24 h</div><div class="service-stat-label">Respuesta promedio</div></div>
+          <div><div class="service-stat-number">3</div><div class="service-stat-label">Canales directos</div></div>
+          <div><div class="service-stat-number">100%</div><div class="service-stat-label">Cobertura nacional</div></div>
+          <div><div class="service-stat-number">$0</div><div class="service-stat-label">Costo del diagnóstico</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPROMISOS -->
+  <section class="section">
+    <div class="container">
+      <div class="benefits-grid" style="grid-template-columns: repeat(3, 1fr);">
+        {compromisos.map((c) => (
+          <div class="benefit-card">
+            <div class="benefit-icon" set:html={c.icono}></div>
+            <h3>{c.titulo}</h3>
+            <p>{c.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO + CANALES -->
+  <section class="contact-section" id="formulario">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Canales directos</h2>
+          <p>
+            Completa el formulario o contáctanos directamente por nuestros canales 
+            oficiales. Si tu caso es urgente, el WhatsApp es la vía más rápida.
+          </p>
+          <div class="contact-channels">
+            <a href="mailto:seprevin@gmail.com" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Correo electrónico</div>
+                <div class="contact-channel-value">seprevin@gmail.com</div>
+              </div>
+            </a>
+            <a href="https://wa.me/56954025756" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">WhatsApp principal</div>
+                <div class="contact-channel-value">+56 9 5402 5756</div>
+              </div>
+            </a>
+            <a href="https://wa.me/56984309798" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Teléfono alternativo</div>
+                <div class="contact-channel-value">+56 9 8430 9798</div>
+              </div>
+            </a>
+            <div class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Ubicación</div>
+                <div class="contact-channel-value">Santiago, Chile · Cobertura nacional</div>
+              </div>
+            </div>
+            <div class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Horario de atención</div>
+                <div class="contact-channel-value">Lunes a viernes, 9:00 – 18:00 (GMT-3)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <h3>Envíanos tu consulta</h3>
+          <form name="contacto-general" method="POST" action="/welcome" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contacto-general" />
+            <p hidden><input name="bot-field" /></p>
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Por favor ingresa tu nombre completo" />
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa / organización</label>
+              <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" name="telefono" required placeholder="+56 9 1234 5678" />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" required placeholder="correo@empresa.com" />
+            </div>
+            <div class="form-group">
+              <label for="servicio">Servicio de interés *</label>
+              <select id="servicio" name="servicio" required>
+                <option value="">Selecciona una opción</option>
+                <option value="seguridad">Seguridad y salud ocupacional</option>
+                <option value="ambiental">Gestión ambiental / SEIA / RCA</option>
+                <option value="sistemas">Sistemas de gestión e ISO</option>
+                <option value="sig">SIG, teledetección e IA aplicada</option>
+                <option value="asesoria">Asesoría y acompañamiento continuo</option>
+                <option value="capacitacion">Capacitación y transferencia</option>
+                <option value="diagnostico">Diagnóstico integral (todas)</option>
+                <option value="otro">Otro / no estoy seguro</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje breve (opcional)</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos brevemente tu necesidad, plazos o contexto"></textarea>
+            </div>
+            <button type="submit" class="form-submit">Enviar solicitud →</button>
+            <p class="form-privacy">
+              Al enviar, aceptas nuestra <a href="/privacidad">política de privacidad</a> y el tratamiento de tus datos.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Antes de escribir</span>
+        <h2 class="section-title">Preguntas frecuentes</h2>
+        <p class="section-subtitle">
+          Resolvemos dudas clave antes de que tomes la decisión.
+        </p>
+      </div>
+      <div class="faq-list">
+        {faq.map((item) => (
+          <details class="faq-item">
+            <summary>
+              {item.pregunta}
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <p class="faq-answer">{item.respuesta}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

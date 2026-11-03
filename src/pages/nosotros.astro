@@ -1,0 +1,139 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const valores = [
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>', titulo: 'Visión integrada', desc: 'Abordamos gestión de riesgos, prevención, seguridad, salud ocupacional y ambiente como partes de un mismo sistema, evitando soluciones fragmentadas o contradictorias.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>', titulo: 'Rigor técnico', desc: 'Experiencia real en SEIA, RCA, sistemas ISO, SIG y análisis avanzado, aplicada a contextos operativos diversos y exigentes.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>', titulo: 'Enfoque en decisión', desc: 'Entregables diseñados para apoyar decisiones, auditorías e inspecciones, no solo para "cumplir" en el papel.' }
+];
+
+const equipo = [
+  { iniciales: 'JC', nombre: 'Juan Carlos Delgado', rol: 'Seguridad, salud ocupacional y gestión documental', bio: 'Especialista con más de 20 años en sistemas de seguridad y salud ocupacional, programas preventivos, matrices de riesgos, planes de emergencia, reglamentos internos, carpetas de arranque y gestión documental para contratistas y empresas.' },
+  { iniciales: 'LR', nombre: 'Leonardo Ruiz', rol: 'Consultoría ambiental, SEIA, SIG e IA aplicada', bio: 'Biólogo y Magíster en Ingeniería de Gestión de Recursos Naturales y Medio Ambiente, con más de 20 años en consultoría ambiental, evaluación de impacto, seguimiento RCA, monitoreo, SIG, teledetección y sistemas integrados ISO.' }
+];
+---
+
+<BaseLayout title="Nosotros" description="SEPREVIN: consultora técnica integral con más de 20 años de experiencia en gestión de riesgos, prevención, seguridad, salud ocupacional y gestión ambiental.">
+
+  <!-- HERO -->
+  <section class="service-hero">
+    <div class="service-hero-bg">
+      <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=80" alt="Equipo técnico de SEPREVIN en reunión de trabajo" />
+    </div>
+    <div class="container">
+      <div class="service-hero-content">
+        <div class="service-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          Nuestra historia
+        </div>
+        <h1>Sobre SEPREVIN</h1>
+        <p class="service-hero-subtitle">Consultora técnica integral con base en Santiago y cobertura nacional</p>
+        <p class="service-hero-description">
+          Integramos gestión de riesgos, prevención, seguridad ocupacional, salud laboral, 
+          gestión documental, sistemas ISO e ingeniería ambiental. Acompañamos a empresas 
+          líderes para que operen con respaldo técnico, menor exposición al riesgo y total 
+          claridad frente a inspecciones y auditorías.
+        </p>
+        <div class="service-hero-stats">
+          <div><div class="service-stat-number">20+</div><div class="service-stat-label">Años en SST y prevención</div></div>
+          <div><div class="service-stat-number">20+</div><div class="service-stat-label">Años en consultoría ambiental</div></div>
+          <div><div class="service-stat-number">6</div><div class="service-stat-label">Dominios técnicos</div></div>
+          <div><div class="service-stat-number">100%</div><div class="service-stat-label">Cobertura nacional</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RAZÓN DE SER -->
+  <section class="section">
+    <div class="container">
+      <div class="split-section">
+        <div class="split-image">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80" alt="Consultores de SEPREVIN trabajando con cliente" />
+        </div>
+        <div class="split-content">
+          <span class="section-label">Nuestra razón de ser</span>
+          <h2>Una consultora técnica integral, no un proveedor de documentos sueltos</h2>
+          <p>
+            SEPREVIN se construye sobre trayectorias profesionales extensas y complementarias. 
+            Hemos trabajado en minería, infraestructura, energía, industria, servicios y 
+            comunidades, combinando terreno, análisis de datos y gestión normativa.
+          </p>
+          <p>
+            Nuestra convicción es simple: los sistemas de gestión deben servir para operar 
+            mejor, no para acumular papel. Por eso diseñamos soluciones que resisten 
+            auditorías, exigencias regulatorias y cambios en el entorno operativo.
+          </p>
+          <p>
+            Base en Santiago, Región Metropolitana, con servicios remotos y presenciales 
+            en todo Chile.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALORES -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Cómo pensamos</span>
+        <h2 class="section-title">Nuestros valores técnicos</h2>
+        <p class="section-subtitle">
+          Tres principios guían cada proyecto que asumimos, desde un diagnóstico puntual 
+          hasta un acompañamiento continuo.
+        </p>
+      </div>
+      <div class="benefits-grid" style="grid-template-columns: repeat(3, 1fr);">
+        {valores.map((v) => (
+          <div class="benefit-card">
+            <div class="benefit-icon" set:html={v.icono}></div>
+            <h3>{v.titulo}</h3>
+            <p>{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section class="section" id="equipo">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Equipo principal</span>
+        <h2 class="section-title">Perfiles senior en prevención, ambiente y sistemas integrados</h2>
+        <p class="section-subtitle">
+          SEPREVIN se construye sobre trayectorias profesionales extensas y complementarias.
+        </p>
+      </div>
+      <div class="team-grid">
+        {equipo.map((m) => (
+          <article class="team-card">
+            <div class="team-avatar">{m.iniciales}</div>
+            <div class="team-info">
+              <h3>{m.nombre}</h3>
+              <span class="team-role">{m.rol}</span>
+              <p>{m.bio}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="contact-section">
+    <div class="container text-center">
+      <h2 style="color: #fff; margin-bottom: 1rem;">Conozcamos tu operación</h2>
+      <p style="color: rgba(255,255,255,0.75); font-size: 1.125rem; max-width: 600px; margin: 0 auto 2.5rem;">
+        Si buscas un socio técnico que entienda tu faena, tu normativa y tus plazos, 
+        conversemos. El primer diagnóstico es sin costo.
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/contacto" class="btn btn-primary">Ir a contacto</a>
+        <a href="https://wa.me/56954025756?text=Hola%20SEPREVIN,%20quiero%20conocer%20m%C3%A1s%20sobre%20la%20consultora" class="btn btn-secondary" style="color: #fff; border-color: rgba(255,255,255,0.3);">Escribir por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

@@ -1,0 +1,433 @@
+---
+import ServiceLayout from '../../layouts/ServiceLayout.astro';
+
+const incluidos = [
+  'Capacitación en seguridad y salud ocupacional para todos los niveles',
+  'Formación en gestión ambiental y cumplimiento normativo',
+  'Entrenamiento en sistemas de gestión ISO 9001, 14001 y 45001',
+  'Programas de inducción y reinducción para trabajadores',
+  'Capacitación en uso de EPP y procedimientos de trabajo seguro',
+  'Formación en investigación de accidentes e incidentes',
+  'Talleres de prevención de riesgos específicos por oficio',
+  'Capacitación en manejo de emergencias y primeros auxilios',
+  'Formación en SIG y herramientas de análisis geoespacial',
+  'Actualización normativa continua para equipos de prevención',
+  'Transferencia de metodologías y mejores prácticas'
+];
+
+const segmentos = [
+  { pct: '70%', nombre: 'Práctica aplicada', desc: 'Ejercicios, casos reales y simulaciones en contexto operativo', color: '#2E5C8A' },
+  { pct: '20%', nombre: 'Intercambio de experiencias', desc: 'Análisis de casos de la industria y lecciones aprendidas en terreno', color: '#7dd3fc' },
+  { pct: '10%', nombre: 'Teoría fundamentada', desc: 'Marcos normativos y conceptuales esenciales, sin relleno académico', color: '#C9A227' }
+];
+
+const programas = [
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>', nombre: 'Prevención de Riesgos Básico', tipo: '8-16 horas | Todos los niveles', desc: 'Formación fundamental en identificación de peligros, evaluación de riesgos y medidas de control para trabajadores y supervisores.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>', nombre: 'Comité Paritario (CPHS)', tipo: '16-24 horas | Miembros CPHS', desc: 'Capacitación especializada para miembros de Comité Paritario en funciones, atribuciones y gestión preventiva según DS 54.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 22c1.25-1.25 2.5-2.5 4-2.5s2.75 1.25 4 2.5 2.75 2.5 4 2.5 2.75-1.25 4-2.5 2.75-2.5 4-2.5"/><path d="M12 2v8"/></svg>', nombre: 'Gestión Ambiental Operativa', tipo: '12-20 horas | Equipos operativos', desc: 'Formación en aspectos ambientales significativos, cumplimiento de RCA y buenas prácticas ambientales en operaciones.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>', nombre: 'Sistemas de Gestión ISO', tipo: '16-32 horas | Auditores internos', desc: 'Capacitación en implementación, mantenimiento y auditoría interna de sistemas ISO 9001, 14001 y 45001.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>', nombre: 'Investigación de Accidentes', tipo: '8-12 horas | Supervisores', desc: 'Metodologías de investigación de accidentes e incidentes, análisis de causa raíz y planes de acción correctiva.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M2 12h20"/></svg>', nombre: 'Trabajo en Altura', tipo: '8-16 horas | Trabajadores en altura', desc: 'Capacitación teórica y práctica en trabajo seguro en altura según Ley 20.001, uso de EPP y protección contra caídas.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>', nombre: 'Manejo de Emergencias', tipo: '8-24 horas | Brigadistas', desc: 'Formación de brigadas de emergencia en evacuación, combate de incendios, primeros auxilios y respuesta ante emergencias.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>', nombre: 'SIG y Cartografía Ambiental', tipo: '16-40 horas | Técnicos ambientales', desc: 'Capacitación en QGIS y Google Earth Engine para análisis territorial, generación de mapas y monitoreo ambiental.' }
+];
+
+const galeria = [
+  { img: 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80', tag: 'Aula', titulo: 'Capacitación en aula' },
+  { img: 'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80', tag: 'Participación', titulo: 'Talleres participativos' },
+  { img: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80', tag: 'Técnica', titulo: 'Formación técnica' },
+  { img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80', tag: 'Transferencia', titulo: 'Transferencia de conocimiento' },
+  { img: 'https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=800&q=80', tag: 'Práctica', titulo: 'Ejercicios prácticos' },
+  { img: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=80', tag: 'Colaboración', titulo: 'Aprendizaje colaborativo' }
+];
+
+const beneficios = [
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>', titulo: 'Instructores expertos', desc: 'Profesionales con más de 20 años de experiencia en terreno, combinando conocimiento técnico con habilidades pedagógicas probadas.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>', titulo: 'Enfoque práctico', desc: 'Metodología 70-20-10: 70% práctica, 20% intercambio de experiencias, 10% teoría. Aprendizaje aplicado a casos reales.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>', titulo: 'Contenido actualizado', desc: 'Programas permanentemente actualizados según cambios normativos (DS 44, Ley 16.744, ISO 45001) y mejores prácticas internacionales.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>', titulo: 'Modalidades flexibles', desc: 'Capacitación presencial, online o híbrida. Horarios adaptables a turnos y disponibilidad de tu personal.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>', titulo: 'Evaluación de impacto', desc: 'Sistema de evaluación de reacción, aprendizaje y transferencia para medir efectividad y ROI de la capacitación.' },
+  { icono: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>', titulo: 'Certificación', desc: 'Entrega de certificados de participación y aprobación con validez curricular y respaldo de SEPREVIN.' }
+];
+---
+
+<ServiceLayout title="Capacitación y Transferencia" description="Programas de capacitación para equipos de prevención, operación y gestión ambiental, con foco en aplicación práctica.">
+
+<style>
+  /* Estilos únicos: Gráfico dona 70-20-10 */
+  .donut-section { background: var(--color-bg-dark); padding: 7rem 0; color: #fff; }
+  .donut-layout { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4rem; align-items: center; }
+  .donut-wrap { display: flex; justify-content: center; }
+  .donut {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: conic-gradient(#2E5C8A 0% 70%, #7dd3fc 70% 90%, #C9A227 90% 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 40px 80px -20px rgba(46, 92, 138, 0.45);
+  }
+  .donut-hole {
+    width: 62%;
+    height: 62%;
+    border-radius: 50%;
+    background: var(--color-bg-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .donut-center-number { font-family: var(--font-heading); font-size: 2.75rem; color: #fff; line-height: 1; }
+  .donut-center-label { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.12em; color: rgba(255,255,255,0.6); margin-top: 0.5rem; }
+  .segment-legend { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2.5rem; }
+  .segment-row { display: flex; align-items: flex-start; gap: 1rem; }
+  .segment-swatch { width: 16px; height: 16px; border-radius: 4px; flex-shrink: 0; margin-top: 0.25rem; }
+  .segment-name { font-weight: 600; font-size: 1rem; color: #fff; }
+  .segment-desc { font-size: 0.875rem; color: rgba(255,255,255,0.65); line-height: 1.6; margin-top: 0.25rem; }
+  .segment-pct { margin-left: auto; font-family: var(--font-heading); font-size: 1.5rem; color: #fff; flex-shrink: 0; }
+
+  /* Galería */
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .gallery-item { position: relative; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4/3; box-shadow: var(--shadow-soft); }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+  .gallery-item:hover img { transform: scale(1.06); }
+  .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(to top, rgba(10,25,41,0.92), transparent); color: #fff; }
+  .gallery-tag { font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.75; }
+  .gallery-title { font-weight: 600; margin-top: 0.25rem; font-size: 0.9375rem; }
+
+  @media (max-width: 1024px) {
+    .donut-layout { grid-template-columns: 1fr; gap: 3rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: 1fr; }
+    .donut { width: 240px; height: 240px; }
+  }
+</style>
+
+  <!-- HERO -->
+  <section class="service-hero">
+    <div class="service-hero-bg">
+      <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1600&q=80" alt="Sesión de capacitación técnica" />
+    </div>
+    <div class="container">
+      <div class="service-hero-content">
+        <div class="service-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          Servicio especializado
+        </div>
+        <h1>Capacitación y Transferencia</h1>
+        <p class="service-hero-subtitle">Formación práctica con enfoque en aplicación real</p>
+        <p class="service-hero-description">
+          Desarrollamos programas de capacitación para equipos de prevención, operación 
+          y gestión ambiental, con foco en aplicación práctica y actualización normativa. 
+          Transferimos conocimiento técnico especializado para fortalecer las competencias 
+          de tu organización en seguridad, salud ocupacional y gestión ambiental.
+        </p>
+        <div class="service-hero-actions">
+          <a href="#contacto" class="btn btn-primary">Solicitar programa de capacitación</a>
+          <a href="https://wa.me/56954025756?text=Hola%20SEPREVIN,%20me%20interesa%20el%20servicio%20de%20Capacitaci%C3%B3n%20y%20Transferencia" class="btn btn-secondary">Consultar ahora</a>
+        </div>
+        <div class="service-hero-stats">
+          <div><div class="service-stat-number">20+</div><div class="service-stat-label">Años de experiencia</div></div>
+          <div><div class="service-stat-number">8</div><div class="service-stat-label">Programas activos</div></div>
+          <div><div class="service-stat-number">70-20-10</div><div class="service-stat-label">Metodología de aprendizaje</div></div>
+          <div><div class="service-stat-number">100%</div><div class="service-stat-label">Certificación incluida</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE EL SERVICIO -->
+  <section class="section">
+    <div class="container">
+      <div class="service-about">
+        <div class="service-about-content">
+          <span class="section-label">Sobre el servicio</span>
+          <h2>Formación técnica especializada</h2>
+          <p>
+            Diseñamos e impartimos programas de capacitación adaptados a las necesidades 
+            específicas de tu organización, combinando fundamentos teóricos sólidos con 
+            aplicaciones prácticas que generan impacto inmediato en la operación.
+          </p>
+          <p>
+            Ofrecemos un portafolio completo de programas de capacitación técnica, desde 
+            cursos básicos hasta formaciones avanzadas, impartidos por profesionales con 
+            amplia experiencia en terreno y dominio normativo.
+          </p>
+        </div>
+        <div class="service-about-image">
+          <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80" alt="Taller participativo de capacitación" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUÉ INCLUYE -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Servicios incluidos</span>
+        <h2 class="section-title">¿Qué incluye nuestro servicio?</h2>
+        <p class="section-subtitle">
+          Ofrecemos un portafolio completo de programas de capacitación técnica, desde 
+          cursos básicos hasta formaciones avanzadas.
+        </p>
+      </div>
+      <div class="services-list">
+        {incluidos.map((item) => (
+          <div class="service-list-item">
+            <div class="service-list-check">✓</div>
+            <div>{item}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- METODOLOGÍA 70-20-10 (ELEMENTO ÚNICO) -->
+  <section class="donut-section">
+    <div class="container">
+      <div class="donut-layout">
+        <div class="donut-wrap">
+          <div class="donut">
+            <div class="donut-hole">
+              <div class="donut-center-number">70%</div>
+              <div class="donut-center-label">Práctica real</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="section-label" style="color: #7dd3fc;">Metodología de aprendizaje</span>
+          <h2 style="color: #fff; margin-bottom: 1.5rem;">El modelo 70-20-10: aprender haciendo</h2>
+          <p style="color: rgba(255,255,255,0.75); font-size: 1.0625rem; line-height: 1.8;">
+            La capacitación que no se practica, se olvida. Por eso estructuramos cada 
+            programa con el modelo internacional 70-20-10, garantizando que el conocimiento 
+            se transfiera efectivamente al puesto de trabajo.
+          </p>
+          <div class="segment-legend">
+            {segmentos.map((s) => (
+              <div class="segment-row">
+                <span class="segment-swatch" style={`background: ${s.color}`}></span>
+                <div>
+                  <div class="segment-name">{s.nombre}</div>
+                  <div class="segment-desc">{s.desc}</div>
+                </div>
+                <div class="segment-pct">{s.pct}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMAS -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Programas</span>
+        <h2 class="section-title">Programas de capacitación</h2>
+        <p class="section-subtitle">
+          Portafolio de cursos y talleres diseñados para desarrollar competencias 
+          técnicas específicas en seguridad, salud y gestión ambiental.
+        </p>
+      </div>
+      <div class="modalities-grid">
+        {programas.map((p) => (
+          <div class="modality-card">
+            <div class="modality-icon" set:html={p.icono}></div>
+            <h3>{p.nombre}</h3>
+            <div class="modality-type">{p.tipo}</div>
+            <p>{p.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Contexto del servicio</span>
+        <h2 class="section-title">Capacitación en acción</h2>
+        <p class="section-subtitle">
+          Imágenes representativas de nuestras sesiones de capacitación y transferencia 
+          de conocimiento en diferentes contextos.
+        </p>
+      </div>
+      <div class="gallery-grid">
+        {galeria.map((g) => (
+          <div class="gallery-item">
+            <img src={g.img} alt={g.titulo} />
+            <div class="gallery-caption">
+              <div class="gallery-tag">{g.tag}</div>
+              <div class="gallery-title">{g.titulo}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Beneficios</span>
+        <h2 class="section-title">¿Por qué elegirnos?</h2>
+        <p class="section-subtitle">
+          Más de 20 años de experiencia en formación técnica nos permiten entregar 
+          capacitación de alta calidad con enfoque práctico y resultados medibles.
+        </p>
+      </div>
+      <div class="benefits-grid">
+        {beneficios.map((b) => (
+          <div class="benefit-card">
+            <div class="benefit-icon" set:html={b.icono}></div>
+            <h3>{b.titulo}</h3>
+            <p>{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- METODOLOGÍA -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Metodología</span>
+        <h2 class="section-title">Cómo trabajamos</h2>
+        <p class="section-subtitle">
+          Un proceso estructurado que asegura que la capacitación genere competencias 
+          reales y transferencia efectiva al puesto de trabajo.
+        </p>
+      </div>
+      <div class="methodology-steps">
+        <div class="methodology-step">
+          <div class="methodology-number">1</div>
+          <h4>Detección de necesidades</h4>
+          <p>Analizamos las brechas de competencias de tu organización y definimos objetivos de aprendizaje alineados a tus necesidades operativas y normativas.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">2</div>
+          <h4>Diseño del programa</h4>
+          <p>Desarrollamos contenidos personalizados, materiales didácticos y metodologías activas de aprendizaje adaptadas a tu audiencia y contexto.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">3</div>
+          <h4>Impartición</h4>
+          <p>Ejecutamos la capacitación con instructores expertos, utilizando metodologías participativas, casos prácticos y ejemplos de la industria.</p>
+        </div>
+        <div class="methodology-step">
+          <div class="methodology-number">4</div>
+          <h4>Evaluación y seguimiento</h4>
+          <p>Evaluamos reacción, aprendizaje y transferencia. Realizamos seguimiento post-capacitación para asegurar aplicación en el puesto de trabajo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>¿Necesitas capacitar a tu equipo?</h2>
+          <p>
+            Contáctanos hoy mismo y descubre cómo podemos ayudarte a desarrollar las 
+            competencias técnicas de tu organización en seguridad, salud ocupacional 
+            y gestión ambiental.
+          </p>
+          <div class="contact-channels">
+            <a href="mailto:seprevin@gmail.com" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Correo electrónico</div>
+                <div class="contact-channel-value">seprevin@gmail.com</div>
+              </div>
+            </a>
+            <a href="https://wa.me/56954025756" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">WhatsApp principal</div>
+                <div class="contact-channel-value">+56 9 5402 5756</div>
+              </div>
+            </a>
+            <a href="https://wa.me/56984309798" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Teléfono alternativo</div>
+                <div class="contact-channel-value">+56 9 8430 9798</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <h3>Solicitar programa de capacitación</h3>
+          <form name="contacto-capacitacion" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contacto-capacitacion" />
+            <p hidden><input name="bot-field" /></p>
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Por favor ingresa tu nombre completo" />
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa / organización</label>
+              <input type="text" id="empresa" name="empresa" placeholder="Nombre de tu empresa" />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" name="telefono" required placeholder="+56 9 1234 5678" />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" required placeholder="correo@empresa.com" />
+            </div>
+            <div class="form-group">
+              <label for="servicio">Programa de interés *</label>
+              <select id="servicio" name="servicio" required>
+                <option value="">Selecciona una opción</option>
+                <option value="prevencion-riesgos">Prevención de Riesgos Básico</option>
+                <option value="cphs">Comité Paritario (CPHS)</option>
+                <option value="gestion-ambiental">Gestión Ambiental Operativa</option>
+                <option value="iso">Sistemas de Gestión ISO</option>
+                <option value="investigacion-accidentes">Investigación de Accidentes</option>
+                <option value="trabajo-altura">Trabajo en Altura</option>
+                <option value="emergencias">Manejo de Emergencias</option>
+                <option value="sig">SIG y Cartografía Ambiental</option>
+                <option value="programa-personalizado">Programa personalizado</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="participantes">Número de participantes</label>
+              <input type="text" id="participantes" name="participantes" placeholder="Ej: 10, 25, 50+" />
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje breve</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Cuéntanos brevemente sobre tus necesidades de capacitación"></textarea>
+            </div>
+            <button type="submit" class="form-submit">Enviar solicitud →</button>
+            <p class="form-privacy">
+              Al enviar, aceptas nuestra <a href="/privacidad">política de privacidad</a> y el tratamiento de tus datos.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</ServiceLayout>
