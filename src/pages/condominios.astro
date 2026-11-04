@@ -1,0 +1,305 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const packs = [
+  {
+    nombre: 'Blindaje Legal Básico',
+    precio: 'Desde $180.000',
+    periodo: 'pago único',
+    destacado: false,
+    desc: 'Ideal para edificios antiguos o con administración básica que necesitan cumplir lo mínimo legal.',
+    items: [
+      'Plan de Emergencia y Evacuación (PEE) certificado',
+      'Checklist de cumplimiento DS 594 (condiciones sanitarias)',
+      'Charla anual de 2 horas para personal de servicios básicos',
+      'Informe de brechas y recomendaciones priorizadas'
+    ]
+  },
+  {
+    nombre: 'Gestión Activa y Preventiva',
+    precio: '$280.000',
+    periodo: 'mensual',
+    destacado: true,
+    desc: 'El más elegido. Gestión continua de riesgos, residuos y capacitación para directivas exigentes.',
+    items: [
+      'Todo lo del Pack Básico',
+      'Matriz IPER específica para mantenimiento y seguridad',
+      'Plan de Gestión de Residuos (Ley REP)',
+      'Actualización del Reglamento de Copropiedad en materias de seguridad',
+      'Entrenamiento práctico de extintores y primeros auxilios',
+      'Reporte trimestral de indicadores'
+    ]
+  },
+  {
+    nombre: 'Excelencia Operacional Premium',
+    precio: '$450.000',
+    periodo: 'mensual',
+    destacado: false,
+    desc: 'Para condominios de alto estándar que buscan diferenciarse con un sello de calidad verificable.',
+    items: [
+      'Todo lo del Pack Gestión Activa',
+      'Implementación "light" de ISO 9001 para procesos de administración',
+      'Inspección termográfica con drone de techos y fachadas',
+      'Mapeo GIS de áreas verdes, activos y rutas de evacuación',
+      '2 horas mensuales de asesoría continua',
+      'Revisión de contratos de proveedores desde perspectiva de riesgos'
+    ]
+  }
+];
+
+const serviciosCarta = [
+  { nombre: 'Auditoría pre-compra para nuevas directivas', desc: 'Revisión integral antes de asumir la administración.' },
+  { nombre: 'Investigación de accidentes en áreas comunes', desc: 'Caídas, golpes, daños a terceros. Informe pericial.' },
+  { nombre: 'Regularización sanitaria de piscinas y quinchos', desc: 'Tramitación ante SEREMI de Salud.' },
+  { nombre: 'Asesoría en licitaciones de proveedores', desc: 'Evaluación técnica de ofertas de ascensores, seguridad, limpieza.' },
+  { nombre: 'Capacitación a medida para conserjes y guardias', desc: 'Programas prácticos con certificación.' },
+  { nombre: 'Diagnóstico de eficiencia energética y hídrica', desc: 'Reducción de gastos comunes con base técnica.' }
+];
+
+const beneficios = [
+  { icono: '🛡️', titulo: 'Blindaje legal del administrador', desc: 'Reducimos la responsabilidad civil y penal de la directiva frente a accidentes y multas.' },
+  { icono: '📉', titulo: 'Reducción de gastos comunes', desc: 'Eficiencia energética, hídrica y de residuos que baja costos operativos.' },
+  { icono: '🏆', titulo: 'Sello de Edificio Seguro', desc: 'Diferenciador comercial para captar nuevos residentes y aumentar el valor de las unidades.' },
+  { icono: '📋', titulo: 'Documentación auditada', desc: 'Todo respaldado y listo para fiscalizaciones de SEREMI, Superintendencia de Seguridad Social o seguros.' },
+  { icono: '🚁', titulo: 'Tecnología de punta', desc: 'Drones, SIG y termografía que ninguna consultora tradicional de SST ofrece.' },
+  { icono: '⚖️', titulo: 'Cumplimiento Ley de Copropiedad', desc: 'Alineados con la Ley 21.442 y sus exigencias en seguridad y medio ambiente.' }
+];
+
+const faq = [
+  { pregunta: '¿Cuántos departamentos debe tener el edificio para contratar?', respuesta: 'Trabajamos con edificios desde 20 unidades. Para condominios horizontales (casas), el Pack Gestión Activa suele ser el más adecuado.' },
+  { pregunta: '¿El administrador queda responsable si pasa algo?', respuesta: 'Nuestro servicio documenta y mitiga los riesgos, reduciendo significativamente la responsabilidad del administrador. Sin embargo, la responsabilidad legal última siempre recae en la directiva. Por eso entregamos informes firmados por profesionales colegiados.' },
+  { pregunta: '¿Puedo contratar solo un servicio puntual?', respuesta: 'Sí. Todos los servicios "a la carta" se contratan de forma independiente. Pero los Packs mensuales tienen mejor relación costo-beneficio.' },
+  { pregunta: '¿Qué pasa si ya tenemos una empresa de prevención?', respuesta: 'Podemos complementar su trabajo con nuestra expertise en ambiental, SIG, ISO y documentación. Muchos clientes nos contratan como "segunda opinión técnica".' },
+  { pregunta: '¿Cómo se paga?', respuesta: 'Los Packs mensuales se facturan con pago a 30 días. Los servicios puntuales requieren 50% de anticipo y 50% contra entrega.' }
+];
+---
+
+<BaseLayout title="SEPREVIN para Condominios y Edificios" description="Consultoría técnica integral para condominios, edificios y zonas residenciales: SST, ambiental, ISO, SIG y capacitación. Blindaje legal para administradores.">
+
+<style>
+  .sector-hero { position: relative; padding: 8rem 0 6rem; background: linear-gradient(135deg, #0A1929 0%, #1E3A5F 100%); color: #fff; overflow: hidden; }
+  .sector-hero::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1600&q=80') center/cover; opacity: 0.15; }
+  .sector-hero .container { position: relative; z-index: 1; }
+  .sector-hero h1 { color: #fff; font-size: clamp(2.25rem, 5vw, 3.5rem); margin-bottom: 1rem; }
+  .sector-hero p { font-size: 1.1875rem; color: rgba(255,255,255,0.85); max-width: 720px; line-height: 1.8; margin-bottom: 2.5rem; }
+  .sector-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1.125rem; background: rgba(0,212,170,0.15); border: 1px solid rgba(0,212,170,0.3); border-radius: 100px; font-size: 0.8125rem; color: var(--color-secondary); margin-bottom: 1.5rem; }
+
+  .packs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; margin-top: 3rem; }
+  .pack-card { background: #fff; border: 1px solid rgba(10,25,41,0.08); border-radius: var(--radius-lg); padding: 2.25rem; position: relative; transition: all var(--transition-slow); }
+  .pack-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+  .pack-card.featured { border: 2px solid var(--color-primary); box-shadow: var(--shadow-lg); }
+  .pack-tag { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--color-primary); color: #fff; padding: 0.375rem 1rem; border-radius: 100px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  .pack-name { font-family: var(--font-heading); font-size: 1.375rem; margin-bottom: 0.5rem; color: var(--color-primary); }
+  .pack-price { font-size: 2rem; font-weight: 700; color: var(--color-primary); margin: 1rem 0 0.25rem; }
+  .pack-price span { font-size: 0.875rem; color: var(--color-text-light); font-weight: 400; }
+  .pack-desc { font-size: 0.9375rem; color: var(--color-text-light); line-height: 1.6; margin-bottom: 1.5rem; min-height: 60px; }
+  .pack-items { list-style: none; padding: 0; margin: 0 0 2rem; }
+  .pack-items li { padding: 0.625rem 0 0.625rem 1.75rem; position: relative; font-size: 0.9375rem; line-height: 1.6; border-bottom: 1px solid rgba(10,25,41,0.05); }
+  .pack-items li::before { content: '✓'; position: absolute; left: 0; color: var(--color-secondary); font-weight: 700; }
+  .pack-cta { display: block; width: 100%; padding: 0.875rem; text-align: center; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9375rem; transition: all var(--transition-base); text-decoration: none; }
+  .pack-cta.primary { background: var(--color-primary); color: #fff; }
+  .pack-cta.primary:hover { background: var(--color-secondary); color: var(--color-primary); }
+  .pack-cta.outline { background: transparent; color: var(--color-primary); border: 1.5px solid var(--color-primary); }
+  .pack-cta.outline:hover { background: var(--color-primary); color: #fff; }
+
+  .carta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .carta-item { background: #fff; border: 1px solid rgba(10,25,41,0.06); border-radius: var(--radius-md); padding: 1.75rem; transition: all var(--transition-base); }
+  .carta-item:hover { border-color: var(--color-primary); box-shadow: var(--shadow-soft); }
+  .carta-item h3 { font-size: 1.0625rem; margin-bottom: 0.5rem; color: var(--color-primary); }
+  .carta-item p { font-size: 0.875rem; color: var(--color-text-light); line-height: 1.6; }
+
+  .faq-list { max-width: 800px; margin: 3rem auto 0; }
+  .faq-item { border-bottom: 1px solid rgba(10,25,41,0.1); padding: 1.25rem 0; }
+  .faq-item summary { font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 600; color: var(--color-primary); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  .faq-item summary::after { content: '+'; font-size: 1.5rem; color: var(--color-secondary); transition: transform 0.3s; }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item p { margin-top: 0.75rem; color: var(--color-text); line-height: 1.7; font-size: 0.9375rem; }
+
+  @media (max-width: 1024px) {
+    .packs-grid, .carta-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+  <!-- HERO -->
+  <section class="sector-hero">
+    <div class="container">
+      <div class="sector-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Sector Condominios y Edificios
+      </div>
+      <h1>Tranquilidad legal y operativa para tu comunidad</h1>
+      <p>
+        Protegemos el patrimonio de la comunidad y blindamos legalmente al administrador 
+        frente a multas de la SEREMI, demandas por accidentes y siniestros no cubiertos por 
+        el seguro. Más de 20 años de experiencia técnica al servicio de tu edificio.
+      </p>
+      <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="#packs" class="btn btn-primary" style="background: var(--color-secondary); color: var(--color-primary);">Ver planes y precios</a>
+        <a href="#contacto" class="btn btn-secondary" style="color: #fff; border-color: rgba(255,255,255,0.3);">Solicitar diagnóstico gratuito</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Por qué elegirnos</span>
+        <h2 class="section-title">Lo que gana tu comunidad</h2>
+      </div>
+      <div class="benefits-grid" style="grid-template-columns: repeat(3, 1fr);">
+        {beneficios.map((b) => (
+          <div class="benefit-card">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">{b.icono}</div>
+            <h3>{b.titulo}</h3>
+            <p>{b.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKS -->
+  <section class="section" id="packs" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Planes</span>
+        <h2 class="section-title">Tres niveles, un solo objetivo: tu tranquilidad</h2>
+        <p class="section-subtitle">Elige el Pack que se ajuste al tamaño y madurez de tu comunidad. Todos incluyen informe profesional firmado.</p>
+      </div>
+      <div class="packs-grid">
+        {packs.map((p) => (
+          <div class={`pack-card ${p.destacado ? 'featured' : ''}`}>
+            {p.destacado && <div class="pack-tag">Más elegido</div>}
+            <div class="pack-name">{p.nombre}</div>
+            <div class="pack-price">{p.precio} <span>/{p.periodo}</span></div>
+            <p class="pack-desc">{p.desc}</p>
+            <ul class="pack-items">
+              {p.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <a href="#contacto" class={`pack-cta ${p.destacado ? 'primary' : 'outline'}`}>Contratar este plan</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS A LA CARTA -->
+  <section class="section">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">A la carta</span>
+        <h2 class="section-title">Servicios puntuales para necesidades específicas</h2>
+      </div>
+      <div class="carta-grid">
+        {serviciosCarta.map((s) => (
+          <div class="carta-item">
+            <h3>{s.nombre}</h3>
+            <p>{s.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" style="background: var(--color-bg-alt);">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label">Preguntas frecuentes</span>
+        <h2 class="section-title">Resolvemos tus dudas</h2>
+      </div>
+      <div class="faq-list">
+        {faq.map((f) => (
+          <details class="faq-item">
+            <summary>{f.pregunta}</summary>
+            <p>{f.respuesta}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="contact-section" id="contacto">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Diagnóstico gratuito para tu edificio</h2>
+          <p>
+            Cuéntanos sobre tu comunidad (cantidad de unidades, antigüedad, principales dolores) 
+            y te enviaremos una propuesta a medida en 48 horas.
+          </p>
+          <div class="contact-channels">
+            <a href="mailto:seprevin@gmail.com" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">Correo electrónico</div>
+                <div class="contact-channel-value">seprevin@gmail.com</div>
+              </div>
+            </a>
+            <a href="https://wa.me/56954025756?text=Hola%20SEPREVIN,%20me%20interesa%20el%20servicio%20para%20condominios" class="contact-channel">
+              <div class="contact-channel-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-channel-label">WhatsApp</div>
+                <div class="contact-channel-value">+56 9 5402 5756</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrapper">
+          <h3>Solicitar diagnóstico para mi edificio</h3>
+          <form name="contacto-condominios" method="POST" action="/welcome" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contacto-condominios" />
+            <p hidden><input name="bot-field" /></p>
+            <div class="form-group">
+              <label for="nombre">Nombre completo *</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre y apellido" />
+            </div>
+            <div class="form-group">
+              <label for="edificio">Nombre del edificio / condominio *</label>
+              <input type="text" id="edificio" name="edificio" required placeholder="Ej: Edificio Los Alerces" />
+            </div>
+            <div class="form-group">
+              <label for="unidades">Cantidad de unidades / departamentos *</label>
+              <input type="text" id="unidades" name="unidades" required placeholder="Ej: 48" />
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono / WhatsApp *</label>
+              <input type="tel" id="telefono" name="telefono" required placeholder="+56 9 1234 5678" />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico *</label>
+              <input type="email" id="email" name="email" required placeholder="correo@empresa.com" />
+            </div>
+            <div class="form-group">
+              <label for="pack">Pack de interés *</label>
+              <select id="pack" name="pack" required>
+                <option value="">Selecciona una opción</option>
+                <option value="basico">Blindaje Legal Básico</option>
+                <option value="activo">Gestión Activa y Preventiva</option>
+                <option value="premium">Excelencia Operacional Premium</option>
+                <option value="carta">Servicio a la carta</option>
+                <option value="no-se">Aún no lo sé, necesito asesoría</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Cuéntanos tu situación actual</label>
+              <textarea id="mensaje" name="mensaje" placeholder="Principales dolores, fiscalizaciones pendientes, accidentes recientes, etc."></textarea>
+            </div>
+            <button type="submit" class="form-submit">Enviar solicitud →</button>
+            <p class="form-privacy">
+              Al enviar, aceptas nuestra <a href="/privacidad">política de privacidad</a> y el tratamiento de tus datos.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

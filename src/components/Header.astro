@@ -6,7 +6,8 @@ const servicios = [
   { url: '/servicios/sistemas-gestion', nombre: 'Sistemas de gestión y documentación', desc: 'ISO 9001, 14001, 45001 y gestión documental' },
   { url: '/servicios/sig-teledeteccion', nombre: 'SIG, teledetección e IA', desc: 'QGIS, ArcGIS, Google Earth Engine y Python' },
   { url: '/servicios/asesoria', nombre: 'Asesoría y acompañamiento', desc: 'Soporte técnico continuo, puntual o permanente' },
-  { url: '/servicios/capacitacion', nombre: 'Capacitación y transferencia', desc: 'Programas prácticos con metodología 70-20-10' }
+  { url: '/servicios/capacitacion', nombre: 'Capacitación y transferencia', desc: 'Programas prácticos con metodología 70-20-10' },
+  { url: '/condominios', nombre: 'Condominios y edificios', desc: 'Planes integrales para comunidades residenciales' }
 ];
 
 const enlaces = [
@@ -17,7 +18,7 @@ const enlaces = [
 ];
 
 const path = Astro.url.pathname;
-const serviciosActivo = path.startsWith('/servicios');
+const serviciosActivo = path.startsWith('/servicios') || path === '/condominios';
 const isActive = (url: string) => path === url || (url !== '/' && path.startsWith(url + '/'));
 ---
 

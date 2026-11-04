@@ -8,7 +8,8 @@ const servicios = [
   { url: '/servicios/sistemas-gestion', nombre: 'Sistemas de gestión ISO' },
   { url: '/servicios/sig-teledeteccion', nombre: 'SIG, teledetección e IA' },
   { url: '/servicios/asesoria', nombre: 'Asesoría y acompañamiento' },
-  { url: '/servicios/capacitacion', nombre: 'Capacitación y transferencia' }
+  { url: '/servicios/capacitacion', nombre: 'Capacitación y transferencia' },
+  { url: '/condominios', nombre: 'Condominios y edificios' }
 ];
 
 const empresa = [
@@ -37,7 +38,7 @@ const legal = [
           estándares ISO. Sin spam: solo lo que afecta tu operación.
         </p>
       </div>
-      <form name="newsletter-footer" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="newsletter-form">
+      <form name="newsletter-footer" method="POST" action="/welcome" data-netlify="true" netlify-honeypot="bot-field" class="newsletter-form">
         <input type="hidden" name="form-name" value="newsletter-footer" />
         <p hidden><input name="bot-field" /></p>
         <input type="email" name="email" class="newsletter-input" placeholder="tu@empresa.cl" required aria-label="Correo electrónico para suscripción" />
