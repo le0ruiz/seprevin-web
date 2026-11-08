@@ -2,15 +2,39 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const pasos = [
-  { numero: '1', titulo: 'Revisamos tu solicitud', desc: 'Un consultor senior analiza tu necesidad y define el alcance preliminar del diagnóstico.' },
-  { numero: '2', titulo: 'Te contactamos', desc: 'Dentro de 24 horas hábiles te escribimos por teléfono, WhatsApp o correo, según prefieras.' },
-  { numero: '3', titulo: 'Agendamos el diagnóstico', desc: 'Coordinamos una sesión sin costo para evaluar tu situación y proponer un plan realista.' }
+  {
+    numero: '1',
+    titulo: 'Revisamos tu solicitud',
+    desc: 'Un consultor senior analiza tu necesidad y define el alcance preliminar del diagnóstico.'
+  },
+  {
+    numero: '2',
+    titulo: 'Te contactamos',
+    desc: 'Dentro de 24 horas hábiles te escribimos por teléfono, WhatsApp o correo, según prefieras.'
+  },
+  {
+    numero: '3',
+    titulo: 'Agendamos el diagnóstico',
+    desc: 'Coordinamos una sesión sin costo para evaluar tu situación y proponer un plan realista.'
+  }
 ];
 
 const explorar = [
-  { url: '/servicios/seguridad-salud', titulo: 'Seguridad y salud ocupacional', desc: 'Sistemas de seguridad, matrices IPER y planes de emergencia.' },
-  { url: '/servicios/gestion-ambiental', titulo: 'Gestión ambiental y SEIA', desc: 'Líneas base, seguimiento de RCA y tramitación SEIA.' },
-  { url: '/nosotros', titulo: 'Conoce al equipo', desc: 'Más de 20 años de experiencia senior a tu disposición.' }
+  {
+    url: '/servicios/seguridad-salud',
+    titulo: 'Seguridad y salud ocupacional',
+    desc: 'Sistemas de seguridad, matrices IPER y planes de emergencia.'
+  },
+  {
+    url: '/servicios/gestion-ambiental',
+    titulo: 'Gestión ambiental y SEIA',
+    desc: 'Líneas base, seguimiento de RCA y tramitación SEIA.'
+  },
+  {
+    url: '/condominios',
+    titulo: 'Planes para condominios',
+    desc: 'Blindaje legal y gestión integral para comunidades residenciales.'
+  }
 ];
 ---
 
@@ -19,33 +43,58 @@ const explorar = [
 <style>
   .welcome-hero { padding: 7rem 0 5rem; text-align: center; background: var(--color-bg-alt); }
   .check-circle {
-    width: 96px; height: 96px; margin: 0 auto 2rem; border-radius: 50%;
-    background: var(--color-primary); display: flex; align-items: center; justify-content: center;
-    color: #fff; box-shadow: 0 20px 40px -10px rgba(10, 25, 41, 0.3);
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 2rem;
+    border-radius: 50%;
+    background: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    box-shadow: 0 20px 40px -10px rgba(10, 25, 41, 0.3);
     animation: pop 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  @keyframes pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .check-circle svg polyline { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw 0.5s 0.45s ease forwards; }
+  @keyframes pop {
+    from { transform: scale(0.4); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .check-circle svg polyline {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: draw 0.5s 0.45s ease forwards;
+  }
   @keyframes draw { to { stroke-dashoffset: 0; } }
   .welcome-sub { font-size: 1.125rem; color: var(--color-text-light); max-width: 620px; margin: 1rem auto 0; line-height: 1.8; }
+
   .next-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
   .next-card { text-align: left; background: #fff; border: 1px solid rgba(10,25,41,0.06); border-radius: var(--radius-md); padding: 2rem; }
   .next-number {
     width: 44px; height: 44px; border-radius: 50%;
     background: var(--color-bg-alt); border: 1px solid rgba(10,25,41,0.1);
     color: var(--color-primary); font-family: var(--font-heading); font-weight: 600;
-    display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
   }
   .next-card h3 { font-size: 1.125rem; margin-bottom: 0.625rem; }
   .next-card p { font-size: 0.9375rem; color: var(--color-text-light); line-height: 1.7; }
+
   .explore-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
-  .explore-card { display: block; background: #fff; border: 1px solid rgba(10,25,41,0.06); border-radius: var(--radius-md); padding: 1.75rem; transition: all var(--transition-slow); }
+  .explore-card {
+    display: block; background: #fff; border: 1px solid rgba(10,25,41,0.06);
+    border-radius: var(--radius-md); padding: 1.75rem;
+    transition: all var(--transition-slow);
+  }
   .explore-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
   .explore-card h3 { font-size: 1.0625rem; margin-bottom: 0.5rem; }
   .explore-card p { font-size: 0.875rem; color: var(--color-text-light); line-height: 1.6; }
-  @media (max-width: 900px) { .next-grid, .explore-grid { grid-template-columns: 1fr; } }
+
+  @media (max-width: 900px) {
+    .next-grid, .explore-grid { grid-template-columns: 1fr; }
+  }
 </style>
 
+  <!-- CONFIRMACIÓN -->
   <section class="welcome-hero">
     <div class="container">
       <div class="check-circle">
@@ -63,6 +112,7 @@ const explorar = [
     </div>
   </section>
 
+  <!-- QUÉ SIGUE -->
   <section class="section">
     <div class="container">
       <div class="text-center">
@@ -81,6 +131,7 @@ const explorar = [
     </div>
   </section>
 
+  <!-- CTA URGENCIA -->
   <section class="contact-section">
     <div class="container text-center">
       <h2 style="color: #fff; margin-bottom: 1rem;">¿Tu caso es urgente?</h2>
@@ -95,6 +146,7 @@ const explorar = [
     </div>
   </section>
 
+  <!-- MIENTRAS TANTO -->
   <section class="section" style="background: var(--color-bg-alt);">
     <div class="container">
       <div class="text-center">
