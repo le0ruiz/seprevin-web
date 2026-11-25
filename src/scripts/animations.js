@@ -1,15 +1,17 @@
-// Animaciones de scroll con Intersection Observer
+// src/scripts/animations.js
+// Animaciones de scroll, header y contadores con Intersection Observer
+
 document.addEventListener('DOMContentLoaded', () => {
   // Header scroll effect
   const header = document.querySelector('.site-header');
   if (header) {
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
+      if (window.scrollY > 40) {          // ← corregido de 50 a 40 (igual al original)
         header.classList.add('scrolled');
       } else {
         header.classList.remove('scrolled');
       }
-    });
+    }, { passive: true });                 // ← agregado passive para mejor rendimiento
   }
 
   // Animaciones de scroll
@@ -26,8 +28,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, observerOptions);
 
-  // Observar elementos con clases de animación
-  const animatedElements = document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in, .service-card');
+  const animatedElements = document.querySelectorAll(
+    '.fade-in, .slide-in, .slide-in-left, .slide-in-right, .scale-in, .service-card'  // ← agregado .slide-in
+  );
   animatedElements.forEach(el => observer.observe(el));
 
   // Animación de números (contador)
