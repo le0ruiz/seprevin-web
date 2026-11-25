@@ -1,3 +1,15 @@
+# ==========================================
+# 1. CONFIGURACIÓN DE BUILD (Astro)
+# ==========================================
+# Le dice a Netlify exactamente cómo construir tu sitio, evitando conjeturas.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# ==========================================
+# 2. REDIRECCIONES (Canonicalización)
+# ==========================================
+# Forzar HTTPS y eliminar el prefijo 'www' para unificar el SEO.
 [[redirects]]
   from = "https://www.seprevin.cl/*"
   to = "https://seprevin.cl/:splat"
@@ -15,3 +27,51 @@
   to = "https://seprevin.cl/:splat"
   status = 301
   force = true
+
+# ==========================================
+# 3. ENCABEZADOS DE SEGURIDAD (Security Headers)
+# ==========================================
+# Aplica a TODO el sitio para prevenir ataques comunes (XSS, Clickjacking, etc.)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Previene que tu sitio sea embebido en iframes maliciosos (Clickjacking)
+    X-Frame-Options = "DENY"
+    # Obliga al navegador a respetar el tipo de archivo declarado (protección MIME)
+    X-Content-Type-Options = "nosniff"
+    # Controla cuánta información de la URL se comparte al hacer clic en enlaces externos
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Desactiva APIs del navegador innecesarias para una web corporativa
+    Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+    # Fuerza HTTPS estricto por 2 años (HSTS)
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    # Política de Seguridad de Contenido (CSP) ajustada para Astro + Google Fonts
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
+
+# ==========================================
+# 4. OPTIMIZACIÓN DE RENDIMIENTO (Cache Control)
+# ==========================================
+# Los archivos generados por Astro en /_astro/ tienen hashes en el nombre.
+# Podemos cachearlos agresivamente por 1 año sin riesgo de que el usuario vea contenido viejo.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Cache extendido para imágenes y fuentes estáticas
+[[headers]]
+  for = "*.jpg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "*.png"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "*.svg"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "*.woff2"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
