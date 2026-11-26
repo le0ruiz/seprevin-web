@@ -42,8 +42,8 @@
     Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
     # Fuerza HTTPS estricto por 2 años (HSTS)
     Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
-    # CORREGIDO: Se agrega 'unsafe-inline' a script-src para permitir los scripts internos de Astro
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
+    # CSP ESTRICTA: script-src NO tiene 'unsafe-inline'. style-src lo mantiene para los estilos scoped de Astro.
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 
 # ==========================================
 # 4. OPTIMIZACIÓN DE RENDIMIENTO (Cache Control)
