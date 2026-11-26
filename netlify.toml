@@ -32,24 +32,17 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    # Previene que tu sitio sea embebido en iframes maliciosos (Clickjacking)
     X-Frame-Options = "DENY"
-    # Obliga al navegador a respetar el tipo de archivo declarado (protección MIME)
     X-Content-Type-Options = "nosniff"
-    # Controla cuánta información de la URL se comparte al hacer clic en enlaces externos
     Referrer-Policy = "strict-origin-when-cross-origin"
-    # Desactiva APIs del navegador innecesarias para una web corporativa
     Permissions-Policy = "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
-    # Fuerza HTTPS estricto por 2 años (HSTS)
     Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
-    # CSP ESTRICTA: script-src NO tiene 'unsafe-inline'. style-src lo mantiene para los estilos scoped de Astro.
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+    # CSP funcional para Astro: unsafe-inline es necesario para los scripts internos de Astro
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
 
 # ==========================================
 # 4. OPTIMIZACIÓN DE RENDIMIENTO (Cache Control)
 # ==========================================
-# Los archivos generados por Astro en /_astro/ tienen hashes en el nombre.
-# Podemos cachearlos agresivamente por 1 año sin riesgo de que el usuario vea contenido viejo.
 [[headers]]
   for = "/_astro/*"
   [headers.values]
