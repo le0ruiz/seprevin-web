@@ -1,0 +1,97 @@
+# ============================================================
+# robots.txt — SEPREVIN
+# https://seprevin.cl/robots.txt
+# Consultora técnica en gestión de riesgos, prevención, seguridad,
+# salud ocupacional y gestión ambiental. Santiago, Chile.
+# Política: máxima visibilidad en buscadores y respuestas de IA,
+# sin entrenamiento "puro" ni scraping sin valor de visibilidad.
+# ============================================================
+
+# ------------------------------------------------------------
+# Regla global: todo lo no listado abajo queda PERMITIDO.
+# Cubre Googlebot, Bingbot, DuckDuckBot, Yandex, Baidu y los
+# bots de previsualización social (WhatsApp, Facebook, LinkedIn,
+# X/Twitter, Telegram, Slack, Discord).
+# /welcome/ se controla con meta noindex, no con robots.txt,
+# para que Google pueda ver la exclusión y sacarla del índice.
+# ------------------------------------------------------------
+User-agent: *
+Allow: /
+
+# ------------------------------------------------------------
+# Visibilidad en respuestas de IA (búsqueda / grounding)
+# ------------------------------------------------------------
+# Gemini (Google): grounding y respuestas en Gemini Apps
+User-agent: Google-Extended
+Allow: /
+
+# Búsqueda de ChatGPT
+User-agent: OAI-SearchBot
+Allow: /
+
+# Consultas de usuarios dentro de ChatGPT
+User-agent: ChatGPT-User
+Allow: /
+
+# Respuestas de Perplexity
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Búsqueda de Claude
+User-agent: Claude-SearchBot
+Allow: /
+
+# Consultas de usuarios dentro de Claude
+User-agent: Claude-User
+Allow: /
+
+# Siri / Spotlight / Apple Intelligence
+User-agent: Applebot
+Allow: /
+
+# Meta AI (WhatsApp / Instagram / Facebook).
+# Permite que Meta AI cite el sitio; implica también uso para
+# entrenamiento de Meta. Bloquear aquí si se prefiere lo contrario.
+User-agent: meta-externalagent
+Allow: /
+
+# ------------------------------------------------------------
+# Entrenamiento / scraping SIN beneficio de visibilidad
+# (bloquearlos no resta presencia en ningún buscador o asistente)
+# ------------------------------------------------------------
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+# ------------------------------------------------------------
+# Scrapers de herramientas SEO: solo consumen ancho de banda y
+# exponen la estrategia a la competencia. Opcional: si se usa
+# alguna de estas herramientas sobre el propio sitio, permitir.
+# ------------------------------------------------------------
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+# ------------------------------------------------------------
+# Sitemap oficial (generado por Astro)
+# ------------------------------------------------------------
+Sitemap: https://seprevin.cl/sitemap-index.xml
