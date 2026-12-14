@@ -3,26 +3,26 @@
 const anio = new Date().getFullYear();
 
 const servicios = [
-  { url: '/servicios/seguridad-salud', nombre: 'Seguridad y salud ocupacional' },
-  { url: '/servicios/gestion-ambiental', nombre: 'Gestión ambiental y SEIA' },
-  { url: '/servicios/sistemas-gestion', nombre: 'Sistemas de gestión ISO' },
-  { url: '/servicios/sig-teledeteccion', nombre: 'SIG, teledetección e IA' },
-  { url: '/servicios/asesoria', nombre: 'Asesoría y acompañamiento' },
-  { url: '/servicios/capacitacion', nombre: 'Capacitación y transferencia' },
-  { url: '/condominios', nombre: 'Condominios y edificios' }
+  { url: '/servicios/seguridad-salud/', nombre: 'Seguridad y salud ocupacional' },
+  { url: '/servicios/gestion-ambiental/', nombre: 'Gestión ambiental y SEIA' },
+  { url: '/servicios/sistemas-gestion/', nombre: 'Sistemas de gestión ISO' },
+  { url: '/servicios/sig-teledeteccion/', nombre: 'SIG, teledetección e IA' },
+  { url: '/servicios/asesoria/', nombre: 'Asesoría y acompañamiento' },
+  { url: '/servicios/capacitacion/', nombre: 'Capacitación y transferencia' },
+  { url: '/condominios/', nombre: 'Condominios y edificios' }
 ];
 
 const empresa = [
-  { url: '/nosotros', nombre: 'Nosotros' },
-  { url: '/sectores', nombre: 'Sectores' },
-  { url: '/recursos', nombre: 'Recursos' },
-  { url: '/contacto', nombre: 'Contacto' }
+  { url: '/nosotros/', nombre: 'Nosotros' },
+  { url: '/sectores/', nombre: 'Sectores' },
+  { url: '/recursos/', nombre: 'Recursos' },
+  { url: '/contacto/', nombre: 'Contacto' }
 ];
 
 const legal = [
-  { url: '/privacidad', nombre: 'Política de privacidad' },
-  { url: '/terminos', nombre: 'Términos de servicio' },
-  { url: '/cookies', nombre: 'Política de cookies' }
+  { url: '/privacidad/', nombre: 'Política de privacidad' },
+  { url: '/terminos/', nombre: 'Términos de servicio' },
+  { url: '/cookies/', nombre: 'Política de cookies' }
 ];
 ---
 
@@ -38,7 +38,7 @@ const legal = [
           estándares ISO. Sin spam: solo lo que afecta tu operación.
         </p>
       </div>
-      <form name="newsletter-footer" method="POST" action="/welcome" data-netlify="true" netlify-honeypot="bot-field" class="newsletter-form">
+      <form name="newsletter-footer" method="POST" action="/welcome/" data-netlify="true" netlify-honeypot="bot-field" class="newsletter-form">
         <input type="hidden" name="form-name" value="newsletter-footer" />
         <p hidden><input name="bot-field" /></p>
         <input type="email" name="email" class="newsletter-input" placeholder="tu@empresa.cl" required aria-label="Correo electrónico para suscripción" />
