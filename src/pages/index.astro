@@ -3,37 +3,37 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const servicios = [
   {
-    url: '/servicios/seguridad-salud',
+    url: '/servicios/seguridad-salud/',
     icono: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
     titulo: 'Seguridad y salud ocupacional',
     descripcion: 'Diseño e implementación de sistemas de seguridad, matrices de riesgos, planes de emergencia y procedimientos de trabajo seguro.'
   },
   {
-    url: '/servicios/gestion-ambiental',
+    url: '/servicios/gestion-ambiental/',
     icono: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 22c1.25-1.25 2.5-2.5 4-2.5s2.75 1.25 4 2.5 2.75 2.5 4 2.5 2.75-1.25 4-2.5 2.75-2.5 4-2.5"/><path d="M12 2v8"/><path d="M4.93 10.93l1.41 1.41"/><path d="M19.07 10.93l-1.41 1.41"/></svg>',
     titulo: 'Gestión ambiental y SEIA',
     descripcion: 'Líneas base, evaluación de impacto, seguimiento de RCA y apoyo técnico en el Sistema de Evaluación de Impacto Ambiental.'
   },
   {
-    url: '/servicios/sistemas-gestion',
+    url: '/servicios/sistemas-gestion/',
     icono: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
     titulo: 'Sistemas de gestión y documentación',
     descripcion: 'Diseño y mejora de sistemas ISO 9001, 14001 y 45001; gestión documental completa y actualizada conforme a la normativa vigente.'
   },
   {
-    url: '/servicios/sig-teledeteccion',
+    url: '/servicios/sig-teledeteccion/',
     icono: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
     titulo: 'SIG, teledetección e IA aplicada',
     descripcion: 'Uso de QGIS, ArcGIS, Google Earth Engine y Python para análisis territorial, monitoreo y automatización de tareas analíticas.'
   },
   {
-    url: '/servicios/asesoria',
+    url: '/servicios/asesoria/',
     icono: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
     titulo: 'Asesoría y acompañamiento continuo',
     descripcion: 'Acompañamiento técnico combinando soporte preventivo, ambiental y de sistemas de gestión, en modalidad puntual o continua.'
   },
   {
-    url: '/servicios/capacitacion',
+    url: '/servicios/capacitacion/',
     icono: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>',
     titulo: 'Capacitación y transferencia',
     descripcion: 'Programas de capacitación para equipos de prevención, operación y gestión ambiental, con foco en aplicación práctica.'
@@ -69,7 +69,7 @@ const faq = [
 ];
 ---
 
-<BaseLayout title="Excelencia en Gestión de Riesgos, Prevención, Seguridad y Ambiente">
+<BaseLayout title="Excelencia en Gestión de Riesgos, Prevención, Seguridad y Ambiente" faq={faq}>
   
   <!-- HERO -->
   <section class="hero">
@@ -246,7 +246,7 @@ const faq = [
           </div>
           <h3>Minería y recursos naturales</h3>
           <p>Operaciones extractivas, faenas mineras y proyectos de recursos naturales.</p>
-          <a href="/sectores" class="service-link">
+          <a href="/sectores/" class="service-link">
             Ver más
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -258,7 +258,7 @@ const faq = [
           </div>
           <h3>Construcción e infraestructura</h3>
           <p>Proyectos de construcción, infraestructura vial y obras civiles.</p>
-          <a href="/sectores" class="service-link">
+          <a href="/sectores/" class="service-link">
             Ver más
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -270,7 +270,7 @@ const faq = [
           </div>
           <h3>Energía e industria</h3>
           <p>Plantas energéticas, procesos industriales y manufactura.</p>
-          <a href="/sectores" class="service-link">
+          <a href="/sectores/" class="service-link">
             Ver más
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -282,7 +282,7 @@ const faq = [
           </div>
           <h3>Condominios y zonas residenciales</h3>
           <p>Planes integrales de SST, ambiental y gestión para comunidades residenciales.</p>
-          <a href="/condominios" class="service-link">
+          <a href="/condominios/" class="service-link">
             Ver planes
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -294,7 +294,7 @@ const faq = [
           </div>
           <h3>Otros sectores</h3>
           <p>Servicios, agricultura, retail, salud y más. Nuestra metodología se adapta a cualquier operación.</p>
-          <a href="/sectores" class="service-link">
+          <a href="/sectores/" class="service-link">
             Ver más
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -398,7 +398,7 @@ const faq = [
 
         <div class="contact-form-wrapper fade-in">
           <h3>Solicitar diagnóstico gratuito</h3>
-          <form name="contacto-seprevin" method="POST" action="/welcome" data-netlify="true" netlify-honeypot="bot-field">
+          <form name="contacto-seprevin" method="POST" action="/welcome/" data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="contacto-seprevin" />
             <p hidden><input name="bot-field" /></p>
             
@@ -444,7 +444,7 @@ const faq = [
             <button type="submit" class="form-submit">Enviar solicitud →</button>
             
             <p class="form-privacy">
-              Al enviar, aceptas nuestra <a href="/privacidad">política de privacidad</a> y el tratamiento de tus datos.
+              Al enviar, aceptas nuestra <a href="/privacidad/">política de privacidad</a> y el tratamiento de tus datos.
             </p>
           </form>
         </div>
