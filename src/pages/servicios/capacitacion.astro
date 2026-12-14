@@ -378,7 +378,7 @@ const beneficios = [
 
         <div class="contact-form-wrapper">
           <h3>Solicitar programa de capacitación</h3>
-          <form name="contacto-capacitacion" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <form name="contacto-capacitacion" method="POST" action="/welcome/" data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="contacto-capacitacion" />
             <p hidden><input name="bot-field" /></p>
             <div class="form-group">
@@ -422,7 +422,7 @@ const beneficios = [
             </div>
             <button type="submit" class="form-submit">Enviar solicitud →</button>
             <p class="form-privacy">
-              Al enviar, aceptas nuestra <a href="/privacidad">política de privacidad</a> y el tratamiento de tus datos.
+              Al enviar, aceptas nuestra <a href="/privacidad/">política de privacidad</a> y el tratamiento de tus datos.
             </p>
           </form>
         </div>
