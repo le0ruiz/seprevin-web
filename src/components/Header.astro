@@ -1,31 +1,36 @@
 ---
 // Header corporativo SEPREVIN - con megamenú y menú móvil funcional
 const servicios = [
-  { url: '/servicios/seguridad-salud', nombre: 'Seguridad y salud ocupacional', desc: 'Sistemas de seguridad, matrices IPER y planes de emergencia' },
-  { url: '/servicios/gestion-ambiental', nombre: 'Gestión ambiental y SEIA', desc: 'Líneas base, EIA/DIA, seguimiento RCA y monitoreos' },
-  { url: '/servicios/sistemas-gestion', nombre: 'Sistemas de gestión y documentación', desc: 'ISO 9001, 14001, 45001 y gestión documental' },
-  { url: '/servicios/sig-teledeteccion', nombre: 'SIG, teledetección e IA', desc: 'QGIS, ArcGIS, Google Earth Engine y Python' },
-  { url: '/servicios/asesoria', nombre: 'Asesoría y acompañamiento', desc: 'Soporte técnico continuo, puntual o permanente' },
-  { url: '/servicios/capacitacion', nombre: 'Capacitación y transferencia', desc: 'Programas prácticos con metodología 70-20-10' },
-  { url: '/condominios', nombre: 'Condominios y edificios', desc: 'Planes integrales para comunidades residenciales' }
+  { url: '/servicios/seguridad-salud/', nombre: 'Seguridad y salud ocupacional', desc: 'Sistemas de seguridad, matrices IPER y planes de emergencia' },
+  { url: '/servicios/gestion-ambiental/', nombre: 'Gestión ambiental y SEIA', desc: 'Líneas base, EIA/DIA, seguimiento RCA y monitoreos' },
+  { url: '/servicios/sistemas-gestion/', nombre: 'Sistemas de gestión y documentación', desc: 'ISO 9001, 14001, 45001 y gestión documental' },
+  { url: '/servicios/sig-teledeteccion/', nombre: 'SIG, teledetección e IA', desc: 'QGIS, ArcGIS, Google Earth Engine y Python' },
+  { url: '/servicios/asesoria/', nombre: 'Asesoría y acompañamiento', desc: 'Soporte técnico continuo, puntual o permanente' },
+  { url: '/servicios/capacitacion/', nombre: 'Capacitación y transferencia', desc: 'Programas prácticos con metodología 70-20-10' },
+  { url: '/condominios/', nombre: 'Condominios y edificios', desc: 'Planes integrales para comunidades residenciales' }
 ];
 
 const enlaces = [
-  { url: '/sectores', nombre: 'Sectores' },
-  { url: '/nosotros', nombre: 'Nosotros' },
-  { url: '/recursos', nombre: 'Recursos' },
-  { url: '/contacto', nombre: 'Contacto' }
+  { url: '/sectores/', nombre: 'Sectores' },
+  { url: '/nosotros/', nombre: 'Nosotros' },
+  { url: '/recursos/', nombre: 'Recursos' },
+  { url: '/contacto/', nombre: 'Contacto' }
 ];
 
 const path = Astro.url.pathname;
-const serviciosActivo = path.startsWith('/servicios') || path === '/condominios';
-const isActive = (url: string) => path === url || (url !== '/' && path.startsWith(url + '/'));
+// Corregido para URLs con / final: '/condominios/' ya no coincidía con '/condominios'
+const serviciosActivo = path.startsWith('/servicios') || path.startsWith('/condominios');
+// Las urls ya terminan en '/', así que startsWith(url) cubre la página y sus subrutas (sin doble slash)
+const isActive = (url: string) => path === url || (url !== '/' && path.startsWith(url));
 ---
 
 <header class="site-header" id="site-header">
+  <!-- Skip-link: primer elemento enfocable; visible solo con foco de teclado -->
+  <a href="#main-content" class="skip-link">Saltar al contenido</a>
+
   <div class="container header-inner">
     <a href="/" class="logo" aria-label="SEPREVIN - Ir al inicio">
-      <img src="/logo.svg" alt="SEPREVIN" />
+      <img src="/logo.svg" alt="SEPREVIN" width="48" height="48" decoding="async" />
     </a>
 
     <!-- Navegación escritorio -->
@@ -46,22 +51,22 @@ const isActive = (url: string) => path === url || (url !== '/' && path.startsWit
               ))}
             </div>
             <div class="dropdown-footer">
-              <a href="/contacto" class="dropdown-cta">¿No sabes cuál necesitas? Solicita un diagnóstico →</a>
+              <a href="/contacto/" class="dropdown-cta">¿No sabes cuál necesitas? Solicita un diagnóstico →</a>
             </div>
           </div>
         </li>
         {enlaces.map((e) => (
           <li class="nav-item">
-            <a href={e.url} class={isActive(e.url) ? 'active' : ''}>{e.nombre}</a>
+            <a href={e.url} class={isActive(e.url) ? 'active' : ''} aria-current={isActive(e.url) ? 'page' : undefined}>{e.nombre}</a>
           </li>
         ))}
       </ul>
     </nav>
 
-    <a href="/contacto" class="btn btn-primary header-cta">Diagnóstico gratuito</a>
+    <a href="/contacto/" class="btn btn-primary header-cta">Diagnóstico gratuito</a>
 
     <!-- Botón hamburguesa -->
-    <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-panel">
+    <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-panel">
       <svg class="icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       <svg class="icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
@@ -82,12 +87,26 @@ const isActive = (url: string) => path === url || (url !== '/' && path.startsWit
           <a href={e.url} class="mobile-link">{e.nombre}</a>
         ))}
       </div>
-      <a href="/contacto" class="btn btn-primary mobile-cta">Diagnóstico gratuito</a>
+      <a href="/contacto/" class="btn btn-primary mobile-cta">Diagnóstico gratuito</a>
     </nav>
   </div>
 </header>
 
 <style>
+  /* ---- Skip-link (accesibilidad teclado) ---- */
+  .skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--color-primary);
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0 0 var(--radius-sm) 0;
+    font-weight: 600;
+    z-index: 200;
+  }
+  .skip-link:focus { left: 0; }
+
   /* ---- Megamenú escritorio ---- */
   .nav-desktop { display: flex; }
   .nav-menu { display: flex; gap: 2.25rem; list-style: none; align-items: center; }
