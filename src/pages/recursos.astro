@@ -140,7 +140,9 @@ const organismos = [
           Un correo mensual con guías nuevas, cambios normativos relevantes y 
           buenas prácticas desde terreno. Sin spam, solo contenido útil.
         </p>
-        <form method="POST" action="/welcome" data-netlify="true" name="newsletter" class="newsletter-form">
+        <form method="POST" action="/welcome/" data-netlify="true" name="newsletter" netlify-honeypot="bot-field" class="newsletter-form">
+          <input type="hidden" name="form-name" value="newsletter" />
+          <p hidden><input name="bot-field" /></p>
           <input type="email" name="correo" required placeholder="tucorreo@empresa.cl" aria-label="Correo electrónico" />
           <button type="submit" class="btn btn-primary">Suscribirme</button>
         </form>
@@ -157,7 +159,7 @@ const organismos = [
         Nuestro equipo responde dentro de 24 horas hábiles.
       </p>
       <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-        <a href="/contacto" class="btn btn-primary">Ir a contacto</a>
+        <a href="/contacto/" class="btn btn-primary">Ir a contacto</a>
         <a href="https://wa.me/56954025756?text=Hola%20SEPREVIN,%20necesito%20un%20recurso%20t%C3%A9cnico%20espec%C3%ADfico" class="btn btn-secondary" style="color: #fff; border-color: rgba(255,255,255,0.3);">Escribir por WhatsApp</a>
       </div>
     </div>
