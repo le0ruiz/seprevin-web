@@ -1,31 +1,41 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// https://astro.build/config
+// Perfil SEO por tipo de página (réplica del sitemap.xml manual)
+function perfilSEO(url) {
+  const p = new URL(url).pathname;
+  const path = p.endsWith('/') ? p : p + '/';
+
+  if (path === '/')                                     return { changefreq: 'weekly',  priority: 1.0 };
+  if (path.startsWith('/servicios/'))                   return { changefreq: 'monthly', priority: 0.9 };
+  if (['/condominios/', '/sectores/', '/recursos/'].includes(path))
+                                                        return { changefreq: 'monthly', priority: 0.8 };
+  if (path === '/nosotros/')                            return { changefreq: 'monthly', priority: 0.7 };
+  if (path === '/contacto/')                            return { changefreq: 'yearly',  priority: 0.7 };
+  if (['/privacidad/', '/terminos/', '/cookies/'].includes(path))
+                                                        return { changefreq: 'yearly',  priority: 0.3 };
+  return { changefreq: 'monthly', priority: 0.5 }; // páginas nuevas futuras
+}
+
 export default defineConfig({
-  // 1. TU DOMINIO DE PRODUCCIÓN (¡CRUCIAL para el sitemap y SEO!)
-  // Astro usará esto para generar URLs absolutas correctas en el sitemap.xml
   site: 'https://seprevin.cl',
 
-  // 2. INTEGRACIONES
   integrations: [
-    sitemap(), // Genera automáticamente sitemap-index.xml y sitemap-0.xml
-    
-    // NOTA: Si en algún momento instalaste Tailwind CSS o React, 
-    // descomenta las siguientes líneas y asegúrate de tenerlos instalados:
-    // tailwind(),
-    // react(),
+    sitemap({
+      // Fuera del sitemap: página de éxito del formulario y página de error
+      filter: (page) => !page.includes('/welcome') && !page.includes('/404'),
+
+      // changefreq + priority por URL, igual que tu sitemap.xml manual
+      serialize(item) {
+        const { changefreq, priority } = perfilSEO(item.url);
+        item.changefreq = changefreq;
+        item.priority = priority;
+        return item;
+      },
+    }),
   ],
 
-  // 3. OPTIMIZACIONES DE BUILD
   build: {
-    // Genera carpetas con index.html (ej: /condominios/index.html) 
-    // en lugar de archivos sueltos (/condominios.html). 
-    // Esto es la práctica recomendada para Netlify.
-    format: 'directory', 
+    format: 'directory',
   },
-
-  // 4. CONFIGURACIÓN DE NETLIFY
-  // Al ser un sitio estático, no necesitamos un adaptador de servidor (SSR).
-  // Netlify lo servirá directamente desde la carpeta 'dist'.
 });
