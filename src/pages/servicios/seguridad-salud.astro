@@ -44,7 +44,7 @@ const normativa = [
 
 const galeria = [
   { img: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80', tag: 'Liderazgo', titulo: 'Liderazgo en seguridad' },
-  { img: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=800&q=80', tag: 'Análisis', titulo: 'Análisis de riesgos' },
+  { img: 'https://images.unsplash.com/photo-1581092918056-0c403acd3789?w=800&q=80', tag: 'Análisis', titulo: 'Análisis de riesgos' },
   { img: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80', tag: 'Formación', titulo: 'Capacitación preventiva' },
   { img: 'https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=800&q=80', tag: 'Emergencias', titulo: 'Simulacros y brigadas' },
   { img: 'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=800&q=80', tag: 'Participación', titulo: 'Comités paritarios (CPHS)' },
@@ -398,7 +398,7 @@ const beneficios = [
 
         <div class="contact-form-wrapper">
           <h3>Solicitar diagnóstico SST</h3>
-          <form name="contacto-seguridad-salud" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <form name="contacto-seguridad-salud" method="POST" action="/welcome/" data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="contacto-seguridad-salud" />
             <p hidden><input name="bot-field" /></p>
             <div class="form-group">
@@ -441,7 +441,7 @@ const beneficios = [
             </div>
             <button type="submit" class="form-submit">Enviar solicitud →</button>
             <p class="form-privacy">
-              Al enviar, aceptas nuestra <a href="/privacidad">política de privacidad</a> y el tratamiento de tus datos.
+              Al enviar, aceptas nuestra <a href="/privacidad/">política de privacidad</a> y el tratamiento de tus datos.
             </p>
           </form>
         </div>
