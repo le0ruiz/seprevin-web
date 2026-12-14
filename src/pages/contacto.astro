@@ -16,7 +16,7 @@ const faq = [
 ];
 ---
 
-<BaseLayout title="Contacto" description="Contacta a SEPREVIN: diagnóstico integral sin costo en 24 horas hábiles. WhatsApp, correo y formulario directo.">
+<BaseLayout title="Contacto" description="Contacta a SEPREVIN: diagnóstico integral sin costo en 24 horas hábiles. WhatsApp, correo y formulario directo." faq={faq}>
 
 <style>
   .faq-list { max-width: 800px; margin: 3rem auto 0; }
@@ -144,7 +144,7 @@ const faq = [
 
         <div class="contact-form-wrapper">
           <h3>Envíanos tu consulta</h3>
-          <form name="contacto-general" method="POST" action="/welcome" data-netlify="true" netlify-honeypot="bot-field">
+          <form name="contacto-general" method="POST" action="/welcome/" data-netlify="true" netlify-honeypot="bot-field">
             <input type="hidden" name="form-name" value="contacto-general" />
             <p hidden><input name="bot-field" /></p>
             <div class="form-group">
@@ -183,7 +183,7 @@ const faq = [
             </div>
             <button type="submit" class="form-submit">Enviar solicitud →</button>
             <p class="form-privacy">
-              Al enviar, aceptas nuestra <a href="/privacidad">política de privacidad</a> y el tratamiento de tus datos.
+              Al enviar, aceptas nuestra <a href="/privacidad/">política de privacidad</a> y el tratamiento de tus datos.
             </p>
           </form>
         </div>
