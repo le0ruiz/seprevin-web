@@ -11,7 +11,5 @@ const { title, description } = Astro.props;
 ---
 
 <BaseLayout title={title} description={description}>
-  <main id="main-content">
-    <slot />
-  </main>
+  <slot />
 </BaseLayout>
